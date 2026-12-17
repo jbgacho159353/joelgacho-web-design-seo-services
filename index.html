@@ -41,10 +41,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- ═══ STYLESHEET — minified build (source: css/style.css, npm run build:css) ═══ -->
-    <link rel="stylesheet" href="css/style.min.css?v=13" />
+    <link rel="stylesheet" href="css/style.min.css?v=14" />
     <noscript><style>[data-animate]{opacity:1;transform:none}.faq-item__answer{max-height:none;visibility:visible;padding-bottom:20px}</style></noscript>
 
-    <!-- ═══ GOOGLE ANALYTICS 4 — replace G-XXXXXXXXXX with your Measurement ID ═══ -->
+    <!-- ═══ GOOGLE ANALYTICS 4 — replace G-XXXXXXXXXX with your Measurement ID. Before turning it on, update privacy-policy.html and add Google Analytics to connect-src in netlify.toml ═══ -->
     <!--
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -1030,6 +1030,7 @@
                 <p class="form__error" id="c-message-error"></p>
               </div>
               <button type="submit" class="btn btn--primary btn--full" id="submitBtn">Send Message</button>
+              <p class="form__note">We use your details only to reply to you. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
               <div class="form__result" id="formResult" role="status" aria-live="polite"></div>
             </form>
           </div>

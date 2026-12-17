@@ -2489,6 +2489,8 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
   cursor: pointer;
 }
 .form__check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.form__note { margin-top: 14px; font-size: 0.86rem; text-align: center; }
+.form__note a { color: var(--accent); text-decoration: underline; }
 .btn:disabled { opacity: 0.6; cursor: progress; }
 [data-theme="light"] .form__error,
 [data-theme="light"] .form__result--error { color: #b91c1c; }
