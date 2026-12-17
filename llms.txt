@@ -8,6 +8,8 @@ JG DigitalHub builds custom AI chatbots and adds them to a client's existing web
 
 - AI Chatbot Package: $500 one-time setup, then $300/month for care and maintenance (minimum 3 months)
 - New Website + AI Chatbot (up to 5 pages): $1,000 one-time setup, then $300/month for care and maintenance (minimum 3 months). Larger websites are quoted separately
+- The standard chatbot covers one website: answers, lead capture, and a link to a booking page, with normal use up to an agreed monthly limit
+- Add-ons: booking inside the chat from $200 setup + $50/month; each extra channel from $150 setup + $50/month; connection to another system from $300 setup + $100/month
 
 ## Core pages
 

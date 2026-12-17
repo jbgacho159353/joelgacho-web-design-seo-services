@@ -2409,6 +2409,16 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
 .pricing-card__cta .btn { width: auto; }
 .pricing-card__cta p { font-size: 0.9rem; }
 .pricing-card__extra { margin-top: 22px; font-size: 0.92rem; line-height: 1.6; }
+.addons { max-width: 1160px; margin: 28px auto 0; padding: 32px 36px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+.addons h3 { margin-bottom: 8px; font-size: 1.35rem; }
+.addons ul { margin: 18px 0; }
+.addons li { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 18px 0; border-top: 1px solid var(--border); }
+.addons li:last-child { border-bottom: 1px solid var(--border); }
+.addons li .i { width: 24px; height: 24px; color: var(--accent); }
+.addons h4 { margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; }
+.addons p { font-size: 0.95rem; }
+.addons .addon__price { color: var(--text-primary); text-align: right; }
+.addon__price span { display: block; }
 .pricing-card--side { gap: 18px; }
 .pricing-card--side .pricing-card__title { margin: 0; }
 .pricing-card--side .btn { align-self: flex-start; border-color: currentColor; }
@@ -2661,6 +2671,10 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
   .about__inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
   .demo { grid-template-columns: 1fr; gap: 32px; padding: 36px 18px 18px; border-radius: 22px; }
   .demo__text { padding: 0 6px; }
+  .addons { padding: 26px 20px; }
+  .addons li { grid-template-columns: auto 1fr; gap: 8px 14px; align-items: start; }
+  .addons .addon__price { grid-column: 2; text-align: left; }
+  .addon__price span { display: inline; margin-left: 6px; }
   .about__points { width: fit-content; margin: 0 auto 20px; text-align: left; }
   .steps { gap: 18px; }
   .step__demo { height: 180px; }
