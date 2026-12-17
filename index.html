@@ -41,7 +41,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- ═══ STYLESHEET — minified build (source: css/style.css, npm run build:css) ═══ -->
-    <link rel="stylesheet" href="css/style.min.css?v=15" />
+    <link rel="stylesheet" href="css/style.min.css?v=16" />
     <noscript><style>[data-animate]{opacity:1;transform:none}.faq-item__answer{max-height:none;visibility:visible;padding-bottom:20px}</style></noscript>
 
     <!-- ═══ GOOGLE ANALYTICS 4 — replace G-XXXXXXXXXX with your Measurement ID. Before turning it on, update privacy-policy.html and add Google Analytics to connect-src in netlify.toml ═══ -->
@@ -447,6 +447,12 @@
             --at is the second each message appears. Styles: .mock-chat in style.css
     ═══════════════════════════════════════ -->
       <section id="hero" class="hero" aria-labelledby="hero-heading">
+        <!-- Background video: Mixkit Free License (mixkit.co, clip 41638). Phones show only the picture; see main.js -->
+        <div class="hero__media" aria-hidden="true">
+          <img src="assets/hero-chat-at-night.webp" srcset="assets/hero-chat-at-night-640.webp 640w, assets/hero-chat-at-night.webp 1280w" sizes="100vw" alt="" width="1280" height="720" decoding="async">
+          <video id="heroVideo" data-src="assets/hero-chat-at-night.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+        </div>
+        <button type="button" class="hero__pause" id="heroPause" aria-label="Pause background video" hidden><span aria-hidden="true"></span></button>
         <div class="container hero__inner">
           <div class="hero__content">
             <p class="hero__eyebrow">Your Business Should Answer Customers 24/7. Now It Can.</p>
@@ -656,7 +662,8 @@
       <!-- ═══════════════════════════════════════
          6. HOW IT WORKS
     ═══════════════════════════════════════ -->
-      <section id="how-it-works" class="section section--surface" aria-labelledby="how-heading">
+      <section id="how-it-works" class="has-bg section section--surface" aria-labelledby="how-heading">
+        <img class="section__bg" src="assets/bg-desk-notebook.webp" srcset="assets/bg-desk-notebook-640.webp 640w, assets/bg-desk-notebook.webp 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
         <div class="container">
           <div class="section__header" data-animate="fade-up">
             <h2 id="how-heading" class="section__title">How Our AI Chatbot Development Works</h2>
@@ -799,7 +806,8 @@
       <!-- ═══════════════════════════════════════
          8. LIVE DEMO — the button opens Tanya. Connect Voiceflow in js/tanya.js
     ═══════════════════════════════════════ -->
-      <section id="demo" class="section section--surface" aria-labelledby="demo-heading">
+      <section id="demo" class="has-bg section section--surface" aria-labelledby="demo-heading">
+        <img class="section__bg" src="assets/bg-phone-laptop.webp" srcset="assets/bg-phone-laptop-640.webp 640w, assets/bg-phone-laptop.webp 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
         <div class="container">
           <div class="demo" data-animate="fade-up">
             <div class="demo__text">
@@ -941,43 +949,43 @@
           <div class="section__header" data-animate="fade-up">
             <h2 id="blog-heading" class="section__title">Latest from the Blog</h2>
             <div class="section__divider" aria-hidden="true"></div>
-            <p class="section__subtitle">Practical guides on AI chatbots, websites, and SEO.</p>
+            <p class="section__subtitle">Plain guides to help you choose, set up, and use an AI chatbot.</p>
           </div>
           <div class="blog-preview__grid">
             <article class="blog-card blog-cat--ai" data-animate="fade-up">
               <a href="/blog/ai-chatbot-cost-small-business" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
                 <div class="blog-card__thumb">
-                  <img src="assets/ai-chatbot-cost-small-business-640.webp" srcset="assets/ai-chatbot-cost-small-business-640.webp 640w, assets/ai-chatbot-cost-small-business.webp 1200w" sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 430px" alt="How much an AI chatbot costs for a small business, cover image" class="blog-card__img" loading="lazy" decoding="async" width="1200" height="800">
+                  <img src="assets/ai-chatbot-cost-small-business-640.webp" srcset="assets/ai-chatbot-cost-small-business-640.webp 640w, assets/ai-chatbot-cost-small-business.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 430px" alt="How much an AI chatbot costs for a small business" class="blog-card__img" loading="lazy" decoding="async" width="1200" height="800">
                 </div>
               </a>
               <div class="blog-card__body">
-                <p class="blog-card__meta"><span>AI Chatbots</span>December 18, 2026</p>
+                <p class="blog-card__meta"><span>Guides</span>December 18, 2026</p>
                 <h3 class="blog-card__title"><a href="/blog/ai-chatbot-cost-small-business">How Much Does an AI Chatbot Cost for a Small Business?</a></h3>
                 <p class="blog-card__excerpt">What you pay for, what changes the price, and what to ask before you hire anyone.</p>
               </div>
             </article>
-            <article class="blog-card blog-cat--seo" data-animate="fade-up">
-              <a href="/blog/seo-audit-guide" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
+            <article class="blog-card blog-cat--ai" data-animate="fade-up">
+              <a href="/blog/ai-chatbot-vs-live-chat" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
                 <div class="blog-card__thumb">
-                  <img src="assets/seo%20audit%20JG%20DigitalHub-Featured-Image-640.webp" srcset="assets/seo%20audit%20JG%20DigitalHub-Featured-Image-640.webp 640w, assets/seo%20audit%20JG%20DigitalHub-Featured-Image.webp 1536w" sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 430px" alt="SEO audit guide cover" class="blog-card__img" loading="lazy" decoding="async" width="1536" height="1024">
+                  <img src="assets/ai-chatbot-vs-live-chat-640.webp" srcset="assets/ai-chatbot-vs-live-chat-640.webp 640w, assets/ai-chatbot-vs-live-chat.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 430px" alt="Person holding a smartphone while working on a laptop" class="blog-card__img" loading="lazy" decoding="async" width="1200" height="800">
                 </div>
               </a>
               <div class="blog-card__body">
-                <p class="blog-card__meta"><span>SEO</span>June 14, 2026</p>
-                <h3 class="blog-card__title"><a href="/blog/seo-audit-guide">SEO Audit: What It Is and Why Your Business Needs One</a></h3>
-                <p class="blog-card__excerpt">What an SEO audit checks, what it costs, and what happens after you get the report.</p>
+                <p class="blog-card__meta"><span>Guides</span>December 18, 2026</p>
+                <h3 class="blog-card__title"><a href="/blog/ai-chatbot-vs-live-chat">AI Chatbot vs Live Chat: Which Does Your Business Need?</a></h3>
+                <p class="blog-card__excerpt">Compare availability, cost, and quality of answers, and see when using both makes sense.</p>
               </div>
             </article>
-            <article class="blog-card blog-cat--wp" data-animate="fade-up">
-              <a href="/blog/wordpress-developer-bacolod" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
+            <article class="blog-card blog-cat--ai" data-animate="fade-up">
+              <a href="/blog/ai-chatbot-for-clinics" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
                 <div class="blog-card__thumb">
-                  <img src="assets/wordpress-developer-bacolod-featured-image-640.webp" srcset="assets/wordpress-developer-bacolod-featured-image-640.webp 640w, assets/wordpress-developer-bacolod-featured-image.webp 1536w" sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 430px" alt="Guide to hiring a WordPress developer in Bacolod, cover image" class="blog-card__img" loading="lazy" decoding="async" width="1536" height="1024">
+                  <img src="assets/ai-chatbot-for-clinics-640.webp" srcset="assets/ai-chatbot-for-clinics-640.webp 640w, assets/ai-chatbot-for-clinics.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 430px" alt="Dental clinic treatment room with an empty dentist chair" class="blog-card__img" loading="lazy" decoding="async" width="1200" height="800">
                 </div>
               </a>
               <div class="blog-card__body">
-                <p class="blog-card__meta"><span>WordPress</span>June 13, 2026</p>
-                <h3 class="blog-card__title"><a href="/blog/wordpress-developer-bacolod">WordPress Developer Bacolod: 6 Things to Check Before Hiring</a></h3>
-                <p class="blog-card__excerpt">Six checks to make before you sign with a web developer, from pricing to post-launch support.</p>
+                <p class="blog-card__meta"><span>By Industry</span>December 18, 2026</p>
+                <h3 class="blog-card__title"><a href="/blog/ai-chatbot-for-clinics">AI Chatbots for Dental and Medical Clinics: A Practical Guide</a></h3>
+                <p class="blog-card__excerpt">What a clinic chatbot should handle, what it should leave to staff, and how to keep patient information safe.</p>
               </div>
             </article>
           </div>
@@ -989,7 +997,8 @@
          12. CONTACT — the form emails you through Web3Forms.
          Validation and messages: section 8 of js/main.js
     ═══════════════════════════════════════ -->
-      <section id="contact" class="section contact" aria-labelledby="contact-heading">
+      <section id="contact" class="has-bg section contact" aria-labelledby="contact-heading">
+        <img class="section__bg" src="assets/bg-laptop-typing.webp" srcset="assets/bg-laptop-typing-640.webp 640w, assets/bg-laptop-typing.webp 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
         <div class="container">
           <div class="section__header" data-animate="fade-up">
             <h2 id="contact-heading" class="section__title">Get Your AI Chatbot</h2>
@@ -1246,7 +1255,7 @@
       </div>
     </footer>
 
-    <script src="js/main.js?v=34" defer></script>
+    <script src="js/main.js?v=35" defer></script>
   <!-- Tanya chatbot button. Connect your Voiceflow bot in js/tanya.js -->
   <script src="js/tanya.js?v=2" defer></script>
   </body>

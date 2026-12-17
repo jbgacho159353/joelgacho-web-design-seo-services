@@ -32,6 +32,8 @@ sitemap.xml, llms.txt   Update when pages or prices change
 - **CSS:** edit `css/style.css`, run `npm run build:css`, raise `style.min.css?v=N` in every page.
 - **JS:** raise `main.js?v=N` in every page (JS and CSS are cached for a year).
 
+- **Background video:** `assets/hero-chat-at-night.mp4` plus its `.webp` picture, in `#hero`. Phones show only the picture. Section pictures use `.section__bg`.
+
 ## Homepage sections
 
 `#hero`, comparison, `#features`, `#platforms`, `#industries`, `#how-it-works`, results (hidden),

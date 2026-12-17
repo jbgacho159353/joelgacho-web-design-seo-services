@@ -17,6 +17,79 @@
   status = 301
   force = true
 
+# Old WordPress and SEO posts were replaced by chatbot guides.
+[[redirects]]
+  from = "/blog/elementor-pro-honest-review"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/elementor-pro-honest-review.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/local-seo-bacolod"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/local-seo-bacolod.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/on-page-seo-checklist"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/on-page-seo-checklist.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/seo-audit-guide"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/seo-audit-guide.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/wordpress-developer-bacolod"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/wordpress-developer-bacolod.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/wordpress-speed-optimization"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/wordpress-speed-optimization.html"
+  to = "/blog"
+  status = 301
+  force = true
+
 # Project notes are for the editor only, not for visitors.
 [[redirects]]
   from = "/CLAUDE.md"

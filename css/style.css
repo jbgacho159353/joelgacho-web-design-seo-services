@@ -1530,6 +1530,15 @@ a.contact__detail-value:hover { color: var(--accent); }
   top: 1px;
 }
 
+/* Comparison tables: scroll sideways on phones instead of breaking the page */
+.post-table { margin: 24px 0 28px; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.post-table table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
+.post-table th, .post-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.post-table th { background: var(--bg-card); color: var(--text-primary); }
+.post-table tr:last-child td { border-bottom: 0; }
+.post-table td { color: var(--text-secondary); }
+.post-table td:first-child { color: var(--text-primary); font-weight: 600; }
+
 /* Blockquote */
 .post-body blockquote {
   margin: 32px 0;
@@ -2722,4 +2731,50 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
 @media (min-width: 769px) and (max-width: 960px) {
   .nav__logo img { width: 190px; height: auto; }
   .nav__link { padding-left: 8px; padding-right: 8px; font-size: 0.82rem; }
+}
+
+/* ─────────────────────────────────────────────────────
+   BACKGROUND VIDEO (hero) AND BACKGROUND PICTURES
+   Veils use --bg-primary, so they follow dark and light mode.
+───────────────────────────────────────────────────── */
+.hero__media { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero__media img,
+.hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__media video { opacity: 0; transition: opacity 0.8s ease; }
+.hero__media video.is-playing { opacity: 1; }
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--bg-primary) 0%, transparent 22%),
+    linear-gradient(90deg, color-mix(in srgb, var(--bg-primary) 93%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 84%, transparent) 45%, color-mix(in srgb, var(--bg-primary) 42%, transparent) 100%);
+}
+.hero__summary,
+.has-bg .section__subtitle,
+.has-bg .contact__detail-label { color: color-mix(in srgb, var(--text-primary) 82%, transparent); }
+.hero__pause {
+  position: absolute; left: 24px; bottom: 24px; z-index: 2;
+  width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: var(--bg-card); color: var(--text-primary); cursor: pointer;
+}
+.hero__pause[hidden] { display: none; }
+.hero__pause:hover { border-color: var(--border-hover); }
+.hero__pause span { width: 12px; height: 14px; border: solid currentColor; border-width: 0 4px; }
+.hero__pause.is-paused span { width: 0; height: 0; margin-left: 3px; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
+
+.has-bg { position: relative; isolation: isolate; overflow: hidden; }
+.section__bg {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.2; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+[data-theme="light"] .section__bg { opacity: 0.13; }
+
+@media (max-width: 900px) {
+  .hero__media::after { background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-primary) 62%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 90%, transparent) 50%, var(--bg-primary) 100%); }
 }

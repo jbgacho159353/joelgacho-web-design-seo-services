@@ -291,3 +291,43 @@ if (contactForm) {
     [q, a].forEach(el => { el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); });
   }));
 })();
+
+
+/* ─────────────────────────────────────────────────────
+   11. HERO BACKGROUND VIDEO
+   Loads after the page, on larger screens only. Skipped for
+   visitors who prefer less motion or are saving data.
+───────────────────────────────────────────────────── */
+(function () {
+  const video = document.getElementById('heroVideo');
+  const button = document.getElementById('heroPause');
+  if (!video || !button) return;
+  if (!matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+
+  let userPaused = false;
+  const play = () => video.play().catch(() => {});
+
+  video.addEventListener('playing', () => {
+    video.classList.add('is-playing');
+    button.hidden = false;
+  });
+
+  button.addEventListener('click', () => {
+    userPaused = !userPaused;
+    if (userPaused) video.pause(); else play();
+    button.classList.toggle('is-paused', userPaused);
+    button.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
+  });
+
+  const start = () => {
+    video.muted = true;
+    video.src = video.dataset.src;
+    // Rest while the hero is off screen
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (!userPaused) play();
+    }).observe(video);
+  };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
