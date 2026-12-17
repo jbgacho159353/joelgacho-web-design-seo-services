@@ -2,73 +2,55 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jgdigitalhub.com/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jgdigitalhub.com/services/</loc>
-    <lastmod>2026-07-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://jgdigitalhub.com/services/wordpress-web-design/</loc>
-    <lastmod>2026-06-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jgdigitalhub.com/services/seo-services/</loc>
-    <lastmod>2026-07-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jgdigitalhub.com/services/ai-assisted-development/</loc>
-    <lastmod>2026-06-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://jgdigitalhub.com/blog</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jgdigitalhub.com/blog/wordpress-developer-bacolod</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jgdigitalhub.com/blog/local-seo-bacolod</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jgdigitalhub.com/blog/wordpress-speed-optimization</loc>
-    <lastmod>2026-05-20</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jgdigitalhub.com/blog/on-page-seo-checklist</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jgdigitalhub.com/blog/elementor-pro-honest-review</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jgdigitalhub.com/blog/seo-audit-guide</loc>
-    <lastmod>2026-06-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgdigitalhub.com/blog/ai-chatbot-cost-small-business</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

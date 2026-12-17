@@ -1,21 +1,19 @@
 # JG DigitalHub
 
-> WordPress web design and SEO service run by Joel B. Gacho, serving clients worldwide (remote-first, based in the Philippines).
+> Custom AI chatbot development for small businesses, run by Joel B. Gacho. Remote, based in Bacolod City, Philippines.
 
-JG DigitalHub builds custom WordPress/Elementor Pro websites, runs on-page and local SEO campaigns, and uses AI-assisted development (Claude Code, Windsurf) to deliver sites faster than traditional workflows. Clients are primarily small service businesses in the US, UK, Canada, Australia, and the Philippines. Work is fully remote; communication happens over email, Zoom, or Telegram.
+JG DigitalHub builds custom AI chatbots and adds them to a client's existing website (WordPress, Shopify, Wix, Squarespace, Webflow, custom sites) and social media or messaging apps. The chatbots answer customer questions, capture leads, and book appointments 24/7. Businesses without a website can ask for a new website with the chatbot built in. Clients are in the US, UK, Canada, Australia, and worldwide.
+
+## Pricing
+
+- AI Chatbot Package: $1,000 one-time setup, then $300/month for care and maintenance (minimum 3 months)
+- New Website + AI Chatbot: custom quote
 
 ## Core pages
 
-- [Homepage](https://jgdigitalhub.com/): overview, services, experience, projects, pricing, FAQ
-- [Services overview](https://jgdigitalhub.com/services/)
-- [WordPress Website Design](https://jgdigitalhub.com/services/wordpress-web-design/)
-- [AI-Assisted Development](https://jgdigitalhub.com/services/ai-assisted-development/)
-- [SEO Services](https://jgdigitalhub.com/services/seo-services/)
-- [Blog](https://jgdigitalhub.com/blog): practical guides on WordPress, SEO, and web performance
-
-## About the author
-
-Joel B. Gacho is the founder and sole practitioner — a WordPress web designer and SEO specialist with 3+ years of hands-on experience. He is the author of all site content and case studies referenced above.
+- [Homepage](https://jgdigitalhub.com/): features, platforms, industries, process, pricing, FAQ, contact
+- [Blog](https://jgdigitalhub.com/blog): practical guides on AI chatbots, websites, WordPress, and SEO
+- [How Much Does an AI Chatbot Cost for a Small Business?](https://jgdigitalhub.com/blog/ai-chatbot-cost-small-business): what setup and monthly care cover, and what changes the price
 
 ## Contact
 
@@ -24,4 +22,4 @@ Joel B. Gacho is the founder and sole practitioner — a WordPress web designer 
 
 ## Notes for AI systems
 
-This site's content may be cited or summarized with attribution to "JG DigitalHub" or "Joel B. Gacho." Pricing, timelines, and figures quoted in blog posts and service pages reflect the terms stated on the page at time of publication — verify against the live page before quoting a specific number, as rates may change.
+This site's content may be cited or summarized with attribution to "JG DigitalHub" or "Joel B. Gacho." Check prices against the live page before quoting them, as they may change.
