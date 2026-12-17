@@ -24,8 +24,8 @@ sitemap.xml, llms.txt   Update when pages or prices change
 
 - **Connect Tanya (Voiceflow):** paste the project ID into `PROJECT_ID` at the top of `js/tanya.js`,
   then raise `tanya.js?v=N` in every page. Until then the button shows a "not online" panel.
-- **Prices:** search `$1,000` and `$300` in `index.html` (pricing cards, FAQ and the JSON-LD in `<head>`),
-  the demo answers in `#demo`, `blog/ai-chatbot-cost-small-business.html` (also its $1,900 total),
+- **Prices:** search `$500` (chatbot only), `$1,000` (website + chatbot, up to 5 pages) and `$300` (monthly, both) in `index.html` (pricing cards, FAQ and the JSON-LD in `<head>`),
+  the demo answers in `#demo`, `blog/ai-chatbot-cost-small-business.html` (also its $1,400 and $1,900 totals),
   `llms.txt` and the Voiceflow knowledge base. Keep them all the same.
 - **FAQ:** change the visible answer and the matching `FAQPage` JSON-LD entry together.
 - **Results section:** exists in `index.html` with `hidden`. Remove `hidden` once there are real results.

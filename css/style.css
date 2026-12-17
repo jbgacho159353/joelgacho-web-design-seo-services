@@ -2390,7 +2390,7 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
 .step__demo .viz-site { height: 144px; }
 
 /* ─── 7. Pricing (extends .pricing-card) ─── */
-.pricing__grid { grid-template-columns: 1.9fr 1fr; max-width: 1160px; margin: 0 auto; align-items: start; }
+.pricing__grid { grid-template-columns: 1.7fr 1fr; max-width: 1160px; margin: 0 auto; align-items: start; }
 .pricing-card p, .pricing-card li { color: var(--text-primary); }
 .pricing-card__title { font-size: 1.35rem; }
 .price-pair { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
@@ -2411,7 +2411,6 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
 .pricing-card__extra { margin-top: 22px; font-size: 0.92rem; line-height: 1.6; }
 .pricing-card--side { gap: 18px; }
 .pricing-card--side .pricing-card__title { margin: 0; }
-.pricing-card--side .price b { font-size: 1.5rem; }
 .pricing-card--side .btn { align-self: flex-start; border-color: currentColor; }
 
 /* Neighbouring sections alternate background in light mode */
