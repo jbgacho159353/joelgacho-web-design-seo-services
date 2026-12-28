@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copperline Car Rental | Sample Car Rental Website with a Chatbot</title>
+  <meta name="description" content="A sample car rental website with a working demo chatbot, by JG DigitalHub.">
+  <!-- Sample business: keep it out of search results -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../css/demo.css?v=2">
+</head>
+<body data-brand="rental">
+  <aside class="note" aria-label="About this sample website">
+    <div class="wrap">
+      <p>Sample website by JG DigitalHub. The business and its details are made up.</p>
+      <div><a href="/#projects">Back to projects</a><a href="/#contact">Get a chatbot like this</a></div>
+    </div>
+  </aside>
+
+  <!-- Car drawings, used in the hero and the car list. The body takes the text color (see .paint-* in demo.css) -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="wheel" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="var(--ink)"/><circle cx="24" cy="24" r="12" fill="var(--line)"/><circle cx="24" cy="24" r="4" fill="var(--ink)"/></symbol>
+    <symbol id="c-hatch" viewBox="0 0 320 140"><path d="M62 110V84q0-12 10-18l24-28q6-8 18-8h52q12 0 20 8l26 26 32 6q18 4 18 22v12q0 6-6 6z" fill="currentColor"/><path d="M90 64l18-22q2-3 7-3h21v25zM144 39h20q8 0 13 5l20 20h-53z" fill="var(--glass)"/><path d="M140 70v34M150 76h12" stroke="var(--ink)" stroke-width="2.5" opacity=".45"/><path d="M250 78h11q1 6 1 12h-12z" fill="var(--glass)"/><path d="M62 78h8v13h-8z" fill="var(--ink)"/><use href="#wheel" x="80" y="88" width="44" height="44"/><use href="#wheel" x="200" y="88" width="44" height="44"/></symbol>
+    <symbol id="c-sedan" viewBox="0 0 320 140"><path d="M34 110V84q0-10 12-14l38-6 28-24q8-7 20-7h44q12 0 22 7l30 24 42 6q20 4 20 22v12q0 6-6 6z" fill="currentColor"/><path d="M98 64l21-19q4-3 11-3h20v22zM158 42h18q9 0 16 5l20 17h-54z" fill="var(--glass)"/><path d="M154 70v34M164 76h12" stroke="var(--ink)" stroke-width="2.5" opacity=".45"/><path d="M277 78h12q1 6 1 11h-13z" fill="var(--glass)"/><path d="M34 78h9v12h-9z" fill="var(--ink)"/><use href="#wheel" x="62" y="88" width="44" height="44"/><use href="#wheel" x="220" y="88" width="44" height="44"/></symbol>
+    <symbol id="c-suv" viewBox="0 0 320 140"><path d="M70 20v-6h104v6" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M36 110V52q0-8 6-14l8-10q4-8 14-8h116q10 0 17 8l25 30 46 6q18 4 18 22v18q0 6-6 6z" fill="currentColor"/><path d="M50 56l10-20q2-4 8-4h30v24zM106 32h36v24h-36zM150 32h28q6 0 10 5l17 19h-55z" fill="var(--glass)"/><path d="M146 62v42M102 62v24M156 70h12" stroke="var(--ink)" stroke-width="2.5" opacity=".45"/><path d="M272 74h13q1 6 1 12h-14z" fill="var(--glass)"/><path d="M36 66h8v16h-8z" fill="var(--ink)"/><use href="#wheel" x="64" y="84" width="48" height="48"/><use href="#wheel" x="214" y="84" width="48" height="48"/></symbol>
+    <symbol id="c-van" viewBox="0 0 320 140"><path d="M22 110V32q0-18 18-18h156q14 0 24 10l36 36 26 8q16 6 16 22v14q0 6-6 6z" fill="currentColor"/><path d="M38 54V32q0-6 8-6h38v28zM92 26h48v28H92zM148 26h46q8 0 14 6l22 22h-82z" fill="var(--glass)"/><path d="M144 60v44M88 60v28M154 68h12" stroke="var(--ink)" stroke-width="2.5" opacity=".45"/><path d="M284 76h13q1 6 1 12h-14z" fill="var(--glass)"/><path d="M22 66h8v18h-8z" fill="var(--ink)"/><use href="#wheel" x="54" y="87" width="45" height="45"/><use href="#wheel" x="222" y="87" width="45" height="45"/></symbol>
+    <symbol id="c-truck" viewBox="0 0 320 140"><path d="M20 110V64q0-4 4-4h92V38q0-12 12-12h64q12 0 19 9l19 25 50 6q18 4 18 20v18q0 6-6 6z" fill="currentColor"/><path d="M126 60V42q0-6 6-6h24v24zM164 36h26q7 0 11 5l14 19h-51z" fill="var(--glass)"/><path d="M160 66v38M116 62v42M170 74h12M24 69h88" stroke="var(--ink)" stroke-width="2.5" opacity=".45"/><path d="M284 74h13q1 6 1 12h-14z" fill="var(--glass)"/><path d="M20 72h8v14h-8z" fill="var(--ink)"/><use href="#wheel" x="48" y="84" width="48" height="48"/><use href="#wheel" x="220" y="84" width="48" height="48"/></symbol>
+    <symbol id="c-open" viewBox="0 0 320 140"><path d="M112 72V52q0-8 7-8t9 8l4 20zM158 72V52q0-8 7-8t9 8l4 20z" fill="var(--ink)"/><path d="M216 70l-28-32" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M62 70q4-14 22-14h16l8 14z" fill="var(--ink)"/><path d="M30 110V84q0-12 14-14l48-4h108l62 6q30 4 30 20v12q0 6-6 6z" fill="currentColor"/><path d="M138 74v30M204 74v30M148 80h12" stroke="var(--ink)" stroke-width="2.5" opacity=".45"/><path d="M276 80h13q3 5 3 10h-16z" fill="var(--glass)"/><path d="M30 80h10v11H30z" fill="var(--ink)"/><use href="#wheel" x="58" y="88" width="44" height="44"/><use href="#wheel" x="220" y="88" width="44" height="44"/></symbol>
+  </svg>
+
+  <header class="wrap top">
+    <a class="top__name" href="#main">Copperline Car Rental</a>
+    <nav aria-label="Main"><a href="#cars">Our cars</a><a href="#before">Before you pick up</a><button type="button" class="button" data-chat-open data-ask="Book a car">Book a car</button></nav>
+  </header>
+
+  <main id="main">
+    <section class="c-hero">
+      <div class="wrap">
+        <h1>Rent a car from $38 a day</h1>
+        <p>Pick up at the airport or downtown, seven days a week. Basic insurance is included.</p>
+        <div class="actions"><button type="button" class="button" data-chat-open data-ask="Help me choose a car">Help me choose a car</button></div>
+      </div>
+      <div class="c-road" aria-hidden="true">
+        <svg class="paint-red" viewBox="0 0 320 140"><use href="#c-hatch"/></svg>
+        <svg class="paint-white" viewBox="0 0 320 140"><use href="#c-suv"/></svg>
+        <svg class="paint-blue" viewBox="0 0 320 140"><use href="#c-van"/></svg>
+      </div>
+    </section>
+
+    <section class="block" id="cars">
+      <div class="wrap">
+        <h2>Our cars</h2>
+        <ul class="c-cars">
+          <li class="c-car" id="hatchback">
+            <svg class="paint-red" viewBox="0 0 320 140" aria-hidden="true"><use href="#c-hatch"/></svg>
+            <div><h3>Small hatchback</h3><p><strong>$38</strong> a day</p></div>
+            <p>4 seats, 2 bags, automatic</p>
+            <button type="button" data-chat-open data-ask="Tell me about the small hatchback">Ask about this car</button>
+          </li>
+          <li class="c-car" id="sedan">
+            <svg class="paint-green" viewBox="0 0 320 140" aria-hidden="true"><use href="#c-sedan"/></svg>
+            <div><h3>Family sedan</h3><p><strong>$49</strong> a day</p></div>
+            <p>5 seats, 3 bags, automatic</p>
+            <button type="button" data-chat-open data-ask="Tell me about the family sedan">Ask about this car</button>
+          </li>
+          <li class="c-car" id="suv">
+            <svg class="paint-white" viewBox="0 0 320 140" aria-hidden="true"><use href="#c-suv"/></svg>
+            <div><h3>Compact SUV</h3><p><strong>$64</strong> a day</p></div>
+            <p>5 seats, 4 bags, automatic</p>
+            <button type="button" data-chat-open data-ask="Tell me about the compact SUV">Ask about this car</button>
+          </li>
+          <li class="c-car" id="truck">
+            <svg class="paint-red" viewBox="0 0 320 140" aria-hidden="true"><use href="#c-truck"/></svg>
+            <div><h3>Crew cab truck</h3><p><strong>$79</strong> a day</p></div>
+            <p>5 seats, open cargo bed, automatic</p>
+            <button type="button" data-chat-open data-ask="Tell me about the crew cab truck">Ask about this car</button>
+          </li>
+          <li class="c-car" id="van">
+            <svg class="paint-blue" viewBox="0 0 320 140" aria-hidden="true"><use href="#c-van"/></svg>
+            <div><h3>Seven-seat van</h3><p><strong>$89</strong> a day</p></div>
+            <p>7 seats, 5 bags, automatic</p>
+            <button type="button" data-chat-open data-ask="Tell me about the seven-seat van">Ask about this car</button>
+          </li>
+          <li class="c-car" id="convertible">
+            <svg class="paint-green" viewBox="0 0 320 140" aria-hidden="true"><use href="#c-open"/></svg>
+            <div><h3>Open-top convertible</h3><p><strong>$95</strong> a day</p></div>
+            <p>4 seats, 1 bag, automatic</p>
+            <button type="button" data-chat-open data-ask="Tell me about the open-top convertible">Ask about this car</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block c-before" id="before">
+      <div class="wrap">
+        <h2>Before you pick up</h2>
+        <dl>
+          <div><dt>What to bring</dt><dd>A driver's license you have held for at least one year, and a card in your name. Drivers must be 21 or older.</dd></div>
+          <div><dt>Deposit</dt><dd>We hold $200 on your card at pickup and release it when the car comes back undamaged.</dd></div>
+          <div><dt>Fuel</dt><dd>You get a full tank. Bring the car back full.</dd></div>
+          <div><dt>Pickup and return</dt><dd>Airport arrivals hall or 40 Station Road, every day from 7 AM to 9 PM.</dd></div>
+          <div><dt>Changes</dt><dd>Change or cancel for free up to 24 hours before pickup.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><p>Copperline Car Rental is a sample business created by JG DigitalHub to show how a chatbot works on a website.</p></div>
+  </footer>
+
+  <!-- EDIT THE CHATBOT'S ANSWERS HERE. The format is explained at the top of js/demo-chat.js.
+       Keep prices, hours and rules the same as the page above. -->
+  <script>
+    var CARS = [
+      { id: 'hatchback', name: 'Small hatchback', price: 38, seats: 4, bags: '2 bags', words: ['hatch', 'small car', 'cheap'] },
+      { id: 'sedan', name: 'Family sedan', price: 49, seats: 5, bags: '3 bags', words: ['sedan'] },
+      { id: 'suv', name: 'Compact SUV', price: 64, seats: 5, bags: '4 bags', words: ['suv'] },
+      { id: 'truck', name: 'Crew cab truck', price: 79, seats: 5, bags: 'open cargo bed', words: ['truck'] },
+      { id: 'van', name: 'Seven-seat van', price: 89, seats: 7, bags: '5 bags', words: ['van', 'minivan', '7 seat', 'seven seat'] },
+      { id: 'convertible', name: 'Open-top convertible', price: 95, seats: 4, bags: '1 bag', words: ['convertible', 'open top'] }
+    ];
+    function lower(car) { return car.name.toLowerCase().replace('suv', 'SUV'); }
+    function carCard(car) { return { title: car.name + ', $' + car.price + ' a day', note: car.seats + ' seats, ' + car.bags, href: '#' + car.id }; }
+
+    window.DEMO_CHAT = {
+      name: 'Theo',
+      greeting: 'Hi, I\'m Theo from Copperline Car Rental. I can help you choose a car, work out the cost, or book a pickup.',
+      chips: ['Help me choose a car', 'Book a car', 'What do I need to bring?', 'Is there a deposit?'],
+      fallback: 'I don\'t have an answer for that. On a real website I would take your details so the team can reply. I can help with these:',
+      topics: [
+        { label: 'Help me choose a car', words: ['choose', 'recommend', 'suggest', 'which car', 'what car', 'fit', 'need a car', 'looking for', 'rent a car', 'people'], flow: 'choose', reply: 'Sure, I can help with that.' },
+        { label: 'Book a car', words: ['book', 'reserve'], boost: 40, flow: 'booking', reply: 'Happy to set that up.' },
+        { label: 'Can I cancel?', words: ['cancel', 'change my', 'refund'], boost: 60,
+          reply: 'Yes. You can change or cancel for free up to 24 hours before pickup.',
+          chips: ['Book a car', 'Is there a deposit?'] },
+        { label: 'I had a breakdown', words: ['breakdown', 'broke down', 'broken down', 'accident', 'crash', 'flat tire', 'flat tyre', 'wont start'], boost: 80,
+          reply: 'Sorry to hear that. If anyone is hurt or in danger, call your local emergency number now. On a real website, I would then give you the roadside help number and alert the team.',
+          chips: ['Can I talk to a person?'] },
+        { label: 'What do I need to bring?', words: ['bring', 'license', 'licence', 'document', 'passport', 'how old', 'age', 'requirement'], boost: 10,
+          reply: 'A driver\'s license you have held for at least one year, and a card in your name. Drivers must be 21 or older.',
+          chips: ['Is there a deposit?', 'Book a car'] },
+        { label: 'Is there a deposit?', words: ['deposit', 'hold on'], boost: 10,
+          reply: 'Yes. We hold $200 on your card at pickup and release it when the car comes back undamaged.',
+          chips: ['Is insurance included?', 'Book a car'] },
+        { label: 'Is insurance included?', words: ['insur', 'cover'], boost: 10,
+          reply: 'Basic insurance is included in the daily price. The team can explain exactly what it covers before you sign.',
+          chips: ['Is there a deposit?', 'Book a car'] },
+        { label: 'Where do I pick up the car?', words: ['where', 'airport', 'location', 'address', 'pick up', 'pickup', 'drop off', 'return', 'open', 'hours', 'what time'],
+          reply: 'Pick up and return at the airport arrivals hall or at 40 Station Road, every day from 7 AM to 9 PM.',
+          chips: ['Book a car', 'What about fuel?'] },
+        { label: 'What about fuel?', words: ['fuel', 'gas', 'petrol', 'tank'],
+          reply: 'You get the car with a full tank. Please bring it back full.',
+          chips: ['Where do I pick up the car?', 'Book a car'] },
+        { label: 'Show all cars', words: ['all cars', 'show', 'price', 'how much', 'cost', 'rate'],
+          reply: 'Here are all six cars. Tap one to see it on the page.', cards: CARS.map(carCard),
+          chips: ['Help me choose a car', 'Is insurance included?'] },
+        { label: 'Can I talk to a person?', words: ['human', 'a person', 'staff', 'agent', 'someone', 'call me'],
+          reply: 'Of course. On a real website I would take your name and number and pass this chat to the team.',
+          chips: ['Help me choose a car', 'Book a car'] },
+        { label: 'Thanks', words: ['thank', 'great', 'bye'], reply: 'You\'re welcome! Anything else I can help with?' },
+        { label: 'Hi', words: ['hi ', 'hello', 'hey'], reply: 'Hello! Where are you headed?' }
+      ].concat(CARS.map(function (car) {
+        return {
+          label: 'Tell me about the ' + lower(car), words: car.words, boost: 15,
+          reply: 'The ' + lower(car) + ' is $' + car.price + ' a day. It has ' + car.seats + ' seats, ' + (car.id === 'truck' ? 'an open cargo bed' : 'room for ' + car.bags) + ', and an automatic gearbox.',
+          chips: ['Book the ' + lower(car), 'Is insurance included?', 'Show all cars']
+        };
+      })),
+      flows: {
+        choose: {
+          steps: [
+            { key: 'people', ask: 'How many people are travelling? Pick the closest.', options: ['2 people', '4 people', '5 people', '7 people'] },
+            { key: 'days', ask: 'For how long?', options: ['1 day', '3 days', '7 days'] }
+          ],
+          done: function (a) {
+            var people = parseInt(a.people, 10), days = parseInt(a.days, 10);
+            var fits = CARS.filter(function (car) { return car.seats >= people; }).slice(0, 3);
+            return {
+              text: (fits.length > 1 ? 'These fit ' : 'This one fits ') + a.people + '. Prices are for ' + a.days + ':',
+              cards: fits.map(function (car) { return { title: car.name + ', $' + car.price * days + ' total', note: car.seats + ' seats, ' + car.bags, href: '#' + car.id }; }),
+              chips: ['Book the ' + lower(fits[0]), 'Is insurance included?', 'Is there a deposit?']
+            };
+          }
+        },
+        booking: {
+          steps: [
+            { key: 'car', ask: 'Which car would you like?', options: CARS.map(function (car) { return car.name; }) },
+            { key: 'day', ask: 'Which day do you want to pick it up?', options: ['Monday', 'Wednesday', 'Friday', 'Saturday'] },
+            { key: 'days', ask: 'For how long?', options: ['1 day', '3 days', '7 days'] },
+            { key: 'place', ask: 'Where will you pick it up?', options: ['Airport', 'Station Road'] },
+            { key: 'name', ask: 'What name should I put it under? A made-up one is fine, this is a demo.' }
+          ],
+          done: function (a) {
+            var car = CARS.find(function (c) { return c.name === a.car; });
+            return {
+              text: 'You\'re booked, ' + a.name + ': ' + lower(car) + ' for ' + a.days + ' from ' + a.day + ', pickup at ' + (a.place === 'Airport' ? 'the airport' : a.place) + '. The total is $' + car.price * parseInt(a.days, 10) + '. On a real website, this would now be in the rental calendar.',
+              chips: ['What do I need to bring?', 'Can I cancel?']
+            };
+          }
+        }
+      }
+    };
+  </script>
+  <script src="../js/demo-chat.js?v=1"></script>
+</body>
+</html>

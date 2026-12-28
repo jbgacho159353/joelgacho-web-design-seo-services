@@ -17,6 +17,19 @@
   status = 301
   force = true
 
+# The online store demo was replaced by the car rental demo.
+[[redirects]]
+  from = "/demo/online-store"
+  to = "/demo/car-rental"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo/online-store.html"
+  to = "/demo/car-rental"
+  status = 301
+  force = true
+
 # Old WordPress and SEO posts were replaced by chatbot guides.
 [[redirects]]
   from = "/blog/elementor-pro-honest-review"
