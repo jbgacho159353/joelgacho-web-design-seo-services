@@ -2075,6 +2075,9 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
   color: var(--accent);
   font-weight: 600;
 }
+/* Link inside a sentence */
+.in-link { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.in-link:hover { text-decoration-thickness: 2px; }
 .text-link .i { transition: transform var(--transition); }
 .text-link:hover .i { transform: translateX(4px); }
 
