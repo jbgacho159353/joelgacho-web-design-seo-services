@@ -41,7 +41,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- ═══ STYLESHEET — minified build (source: css/style.css, npm run build:css) ═══ -->
-    <link rel="stylesheet" href="css/style.min.css?v=16" />
+    <link rel="stylesheet" href="css/style.min.css?v=27" />
     <noscript><style>[data-animate]{opacity:1;transform:none}.faq-item__answer{max-height:none;visibility:visible;padding-bottom:20px}</style></noscript>
 
     <!-- ═══ GOOGLE ANALYTICS 4 — replace G-XXXXXXXXXX with your Measurement ID. Before turning it on, update privacy-policy.html and add Google Analytics to connect-src in netlify.toml ═══ -->
@@ -337,6 +337,7 @@
         <ul class="nav__links" role="list">
           <li><a href="#features" class="nav__link">Features</a></li>
           <li><a href="#how-it-works" class="nav__link">How It Works</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
           <li><a href="#pricing" class="nav__link">Pricing</a></li>
           <li><a href="#faq" class="nav__link">FAQ</a></li>
           <li><a href="/blog" class="nav__link">Blog</a></li>
@@ -403,6 +404,7 @@
         <ul class="mobile-menu__links" role="list">
           <li><a href="#features" class="mobile-menu__link">Features</a></li>
           <li><a href="#how-it-works" class="mobile-menu__link">How It Works</a></li>
+          <li><a href="#projects" class="mobile-menu__link">Projects</a></li>
           <li><a href="#pricing" class="mobile-menu__link">Pricing</a></li>
           <li><a href="#faq" class="mobile-menu__link">FAQ</a></li>
           <li><a href="/blog" class="mobile-menu__link">Blog</a></li>
@@ -694,6 +696,58 @@
       </section>
 
       <!-- ═══════════════════════════════════════
+         OUR PROJECTS — sample websites in demo/, each with its own chatbot.
+         Chat answers are edited at the bottom of each demo page.
+         When you add a real client project, only include it with their permission,
+         and change its label from "Sample project" to "Client project".
+    ═══════════════════════════════════════ -->
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section__header" data-animate="fade-up">
+            <h2 id="projects-heading" class="section__title">Our Projects<br>Try the Chatbots Yourself</h2>
+            <div class="section__divider" aria-hidden="true"></div>
+            <p class="section__subtitle">Three sample websites, each with a chatbot you can talk to. The businesses are made up and the demo answers are prepared in advance. Yours is trained on your own business.</p>
+          </div>
+          <div class="projects">
+            <article class="project" data-animate="fade-up">
+              <a class="project__shot" href="/demo/dental-clinic" tabindex="-1" aria-hidden="true"><img src="assets/demo-dental-clinic.webp" srcset="assets/demo-dental-clinic-640.webp 640w, assets/demo-dental-clinic.webp 1200w" sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 30vw" alt="" width="1200" height="800" loading="lazy" decoding="async"></a>
+              <p class="project__label">Sample project</p>
+              <h3>Dental clinic</h3>
+              <p>Answers price and opening-hour questions, handles urgent cases with care, and books a visit.</p>
+              <p class="project__ask">Try asking: <q>Can I book a cleaning on Thursday?</q></p>
+              <div class="project__links">
+                <a class="btn btn--primary" href="/demo/dental-clinic#chat" aria-label="Try the dental clinic chatbot"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Try the chatbot</a>
+                <a class="text-link" href="/demo/dental-clinic" aria-label="View the dental clinic website">View website</a>
+              </div>
+            </article>
+            <article class="project" data-animate="fade-up">
+              <a class="project__shot" href="/demo/real-estate" tabindex="-1" aria-hidden="true"><img src="assets/demo-real-estate.webp" srcset="assets/demo-real-estate-640.webp 640w, assets/demo-real-estate.webp 1200w" sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 30vw" alt="" width="1200" height="800" loading="lazy" decoding="async"></a>
+              <p class="project__label">Sample project</p>
+              <h3>Real estate</h3>
+              <p>Asks about bedrooms, budget, and area, then shows homes that fit and books a viewing.</p>
+              <p class="project__ask">Try asking: <q>Any 3-bedroom homes available?</q></p>
+              <div class="project__links">
+                <a class="btn btn--primary" href="/demo/real-estate#chat" aria-label="Try the real estate chatbot"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Try the chatbot</a>
+                <a class="text-link" href="/demo/real-estate" aria-label="View the real estate website">View website</a>
+              </div>
+            </article>
+            <article class="project" data-animate="fade-up">
+              <a class="project__shot" href="/demo/online-store" tabindex="-1" aria-hidden="true"><img src="assets/demo-online-store.webp" srcset="assets/demo-online-store-640.webp 640w, assets/demo-online-store.webp 1200w" sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 30vw" alt="" width="1200" height="800" loading="lazy" decoding="async"></a>
+              <p class="project__label">Sample project</p>
+              <h3>Online store</h3>
+              <p>Suggests products, checks an order, and explains shipping and returns.</p>
+              <p class="project__ask">Try asking: <q>Where is my order?</q></p>
+              <div class="project__links">
+                <a class="btn btn--primary" href="/demo/online-store#chat" aria-label="Try the online store chatbot"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Try the chatbot</a>
+                <a class="text-link" href="/demo/online-store" aria-label="View the online store website">View website</a>
+              </div>
+            </article>
+          </div>
+          <p class="projects__note">Booking inside the chat and live order tracking are add-ons. <a href="#pricing">See pricing</a></p>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
          RESULTS — HIDDEN until you have real chatbot case studies.
          To publish: add your real results, then delete the word "hidden" from the <section> tag.
     ═══════════════════════════════════════ -->
@@ -806,15 +860,14 @@
       <!-- ═══════════════════════════════════════
          8. LIVE DEMO — the button opens Tanya. Connect Voiceflow in js/tanya.js
     ═══════════════════════════════════════ -->
-      <section id="demo" class="has-bg section section--surface" aria-labelledby="demo-heading">
-        <img class="section__bg" src="assets/bg-phone-laptop.webp" srcset="assets/bg-phone-laptop-640.webp 640w, assets/bg-phone-laptop.webp 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <section id="demo" class="section section--surface" aria-labelledby="demo-heading">
         <div class="container">
           <div class="demo" data-animate="fade-up">
-            <div class="demo__text">
+            <!-- Photo: pexels.com/photo/6146927 (free Pexels license) -->
+            <img class="demo__photo" src="assets/demo-man-chatting-on-phone-640.webp" srcset="assets/demo-man-chatting-on-phone-640.webp 640w, assets/demo-man-chatting-on-phone.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" alt="Smiling man in an orange jacket typing on his phone" width="1200" height="1800" loading="lazy" decoding="async">
+            <div class="demo__main">
               <h2 id="demo-heading" class="section__title">See an AI Chatbot in Action</h2>
               <p>Tap a question to see the kind of reply your customers would get. Then chat with Tanya, our AI assistant, and ask your own.</p>
-              <button type="button" class="btn demo__btn" data-open-chat><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Chat with Tanya</button>
-            </div>
             <!-- Example replies, not the live chatbot. To change one, edit data-answer. Keep prices the same as the pricing section. -->
             <div class="demo__chat" id="demoChat">
               <div class="demo__head"><span class="phone__avatar" aria-hidden="true">T</span><span><strong>Tanya</strong><small>Example answers</small></span></div>
@@ -828,6 +881,8 @@
                 <button type="button" aria-pressed="false" data-answer="No. We add the chatbot to the website you already have. If you don't have one yet, we can build it for you.">Do I need a new website?</button>
                 <button type="button" aria-pressed="false" data-answer="Yes, it's free. Send your details in the contact form below and we'll set up a time that suits you.">Can I book a consultation?</button>
               </div>
+            </div>
+              <button type="button" class="btn demo__btn" data-open-chat><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Chat with Tanya</button>
             </div>
           </div>
         </div>
@@ -1176,6 +1231,7 @@
               <ul class="footer__list" role="list">
                 <li><a href="#features">Features</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#pricing">Pricing</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="#about">About</a></li>
@@ -1255,7 +1311,7 @@
       </div>
     </footer>
 
-    <script src="js/main.js?v=35" defer></script>
+    <script src="js/main.js?v=36" defer></script>
   <!-- Tanya chatbot button. Connect your Voiceflow bot in js/tanya.js -->
   <script src="js/tanya.js?v=2" defer></script>
   </body>

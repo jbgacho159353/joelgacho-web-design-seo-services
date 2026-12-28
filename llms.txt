@@ -13,7 +13,7 @@ JG DigitalHub builds custom AI chatbots and adds them to a client's existing web
 
 ## Core pages
 
-- [Homepage](https://jgdigitalhub.com/): features, platforms, industries, process, pricing, FAQ, contact
+- [Homepage](https://jgdigitalhub.com/): features, platforms, industries, process, sample chatbot projects, pricing, FAQ, contact
 - [Blog](https://jgdigitalhub.com/blog): guides on AI chatbots for small businesses
 - [How Much Does an AI Chatbot Cost for a Small Business?](https://jgdigitalhub.com/blog/ai-chatbot-cost-small-business): what setup and monthly care cover, and what changes the price
 - [AI Chatbots for Dental and Medical Clinics: A Practical Guide](https://jgdigitalhub.com/blog/ai-chatbot-for-clinics): What a clinic chatbot should handle, what it should leave to staff, and how to keep patient information safe.

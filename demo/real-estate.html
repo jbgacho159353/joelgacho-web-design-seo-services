@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernhill Homes | Sample Website with a Chatbot</title>
+  <meta name="description" content="A sample real estate website with a working demo chatbot, by JG DigitalHub.">
+  <!-- Sample business: keep it out of search results -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../css/demo.css?v=1">
+</head>
+<body data-brand="realty">
+  <aside class="note" aria-label="About this sample website">
+    <div class="wrap">
+      <p>Sample website by JG DigitalHub. The business and its details are made up.</p>
+      <div><a href="/#projects">Back to projects</a><a href="/#contact">Get a chatbot like this</a></div>
+    </div>
+  </aside>
+
+  <!-- House drawings, used in the hero and the listings -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="h-alder" viewBox="0 0 200 200"><path d="M0 172h200v28H0z" fill="var(--brand)" opacity=".28"/><path d="M42 96h116v78H42z" fill="var(--paper)"/><path d="M28 100 100 42l72 58z" fill="var(--ink)"/><path d="M132 50h14v32h-14z" fill="var(--ink)"/><path d="M90 130h22v44H90z" fill="var(--brand)"/><path d="M56 118h22v24H56zM124 118h22v24h-22z" fill="var(--pop)"/></symbol>
+    <symbol id="h-quarry" viewBox="0 0 200 200"><path d="M0 172h200v28H0z" fill="var(--brand)" opacity=".28"/><path d="M36 60h78v114H36z" fill="var(--paper)"/><path d="M114 104h54v70h-54z" fill="var(--line)"/><path d="M28 60 122 38v22z" fill="var(--ink)"/><path d="M110 96h64v9h-64z" fill="var(--ink)"/><path d="M50 74h20v24H50zM80 74h20v24H80zM50 118h20v24H50zM126 118h30v26h-30z" fill="var(--pop)"/><path d="M80 128h22v46H80z" fill="var(--brand)"/></symbol>
+    <symbol id="h-fenwick" viewBox="0 0 200 200"><path d="M0 172h200v28H0z" fill="var(--brand)" opacity=".28"/><path d="M24 116h152v58H24z" fill="var(--paper)"/><path d="M12 118 44 78h112l32 40z" fill="var(--ink)"/><path d="M88 132h24v42H88z" fill="var(--brand)"/><path d="M40 130h34v24H40zM126 130h34v24h-34z" fill="var(--pop)"/></symbol>
+    <symbol id="h-orchard" viewBox="0 0 200 200"><path d="M0 172h200v28H0z" fill="var(--brand)" opacity=".28"/><path d="M20 84h84v90H20z" fill="var(--paper)"/><path d="M104 112h78v62h-78z" fill="var(--paper)"/><path d="M10 88 62 40l52 48z" fill="var(--ink)"/><path d="M98 114 118 88h58l16 26z" fill="var(--ink)"/><path d="M118 132h50v42h-50z" fill="var(--line)"/><path d="M118 145h50M118 158h50" stroke="var(--soft)" stroke-width="2"/><path d="M34 98h20v22H34zM70 98h20v22H70zM34 134h20v22H34z" fill="var(--pop)"/><path d="M68 134h22v40H68z" fill="var(--brand)"/></symbol>
+  </svg>
+
+  <header class="wrap top">
+    <a class="top__name" href="#main">Fernhill Homes</a>
+    <nav aria-label="Main"><a href="#homes">Homes for sale</a><button type="button" class="button" data-chat-open data-ask="Book a viewing">Book a viewing</button></nav>
+  </header>
+
+  <main id="main">
+    <section class="r-hero">
+      <div class="wrap">
+        <h1>Find a home in Northside or Riverside</h1>
+        <p>Four homes for sale right now. Tell Noah, our chatbot, what you need and get a match.</p>
+        <div class="actions">
+          <button type="button" class="button" data-chat-open data-ask="Find me a home">Find me a home</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 1100 230" aria-hidden="true">
+        <circle cx="900" cy="60" r="34" fill="var(--pop)"/>
+        <path d="M0 150q275-70 550-20t550-20v120H0z" fill="var(--on-brand)" opacity=".12"/>
+        <use href="#h-fenwick" x="60" y="42" width="190" height="190"/>
+        <use href="#h-quarry" x="250" y="12" width="220" height="220"/>
+        <use href="#h-alder" x="470" y="32" width="200" height="200"/>
+        <use href="#h-orchard" x="670" y="2" width="230" height="230"/>
+        <use href="#h-fenwick" x="900" y="42" width="190" height="190"/>
+      </svg>
+    </section>
+
+    <section class="block" id="homes">
+      <div class="wrap">
+        <h2>Homes for sale</h2>
+        <ul class="r-homes">
+          <li class="r-home" id="alder">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#h-alder"/></svg>
+            <div><h3>14 Alder Court, Northside</h3><b>$385,000</b><p>3 bedrooms, 2 bathrooms. Corner lot with a fenced yard, five minutes from the school.</p>
+            <button type="button" data-chat-open data-ask="Tell me about 14 Alder Court">Ask about this home</button></div>
+          </li>
+          <li class="r-home" id="quarry">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#h-quarry"/></svg>
+            <div><h3>8 Quarry Road, Riverside</h3><b>$460,000</b><p>3 bedrooms, 2.5 bathrooms. Two floors, a home office, and a deck facing the river.</p>
+            <button type="button" data-chat-open data-ask="Tell me about 8 Quarry Road">Ask about this home</button></div>
+          </li>
+          <li class="r-home" id="fenwick">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#h-fenwick"/></svg>
+            <div><h3>27 Fenwick Street, Riverside</h3><b>$295,000</b><p>2 bedrooms, 1 bathroom. Single-level home with a new kitchen, close to the station.</p>
+            <button type="button" data-chat-open data-ask="Tell me about 27 Fenwick Street">Ask about this home</button></div>
+          </li>
+          <li class="r-home" id="orchard">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#h-orchard"/></svg>
+            <div><h3>5 Orchard Rise, Northside</h3><b>$595,000</b><p>4 bedrooms, 3 bathrooms. Large family home with a double garage and mature garden.</p>
+            <button type="button" data-chat-open data-ask="Tell me about 5 Orchard Rise">Ask about this home</button></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><p>Fernhill Homes is a sample business created by JG DigitalHub to show how a chatbot works on a website.</p></div>
+  </footer>
+
+  <!-- EDIT THE CHATBOT'S ANSWERS HERE. The format is explained at the top of js/demo-chat.js.
+       Keep prices and hours the same as the page above. -->
+  <script>
+    var HOMES = [
+      { id: 'alder', name: '14 Alder Court', price: 385000, note: '$385,000, 3 bedrooms, 2 bathrooms, Northside', beds: '3', area: 'Northside', about: 'Corner lot with a fenced yard, five minutes from the school.' },
+      { id: 'quarry', name: '8 Quarry Road', price: 460000, note: '$460,000, 3 bedrooms, 2.5 bathrooms, Riverside', beds: '3', area: 'Riverside', about: 'Two floors, a home office, and a deck facing the river.' },
+      { id: 'fenwick', name: '27 Fenwick Street', price: 295000, note: '$295,000, 2 bedrooms, 1 bathroom, Riverside', beds: '2', area: 'Riverside', about: 'Single-level home with a new kitchen, close to the station.' },
+      { id: 'orchard', name: '5 Orchard Rise', price: 595000, note: '$595,000, 4 bedrooms, 3 bathrooms, Northside', beds: '4', area: 'Northside', about: 'Large family home with a double garage and mature garden.' }
+    ];
+    function homeCard(h) { return { title: h.name, note: h.note, href: '#' + h.id }; }
+
+    window.DEMO_CHAT = {
+      name: 'Noah',
+      greeting: 'Hi, I\'m Noah from Fernhill Homes. Tell me what you\'re looking for and I\'ll match you to a home, or I can book a viewing.',
+      chips: ['Find me a home', 'Book a viewing', 'Show all homes', 'How do I make an offer?'],
+      fallback: 'I don\'t have an answer for that. On a real website I would take your details so an agent can reply. I can help with these:',
+      topics: [
+        { label: 'Find me a home', words: ['find', 'looking for', 'bedroom', 'budget', 'available', 'match'], flow: 'finder', reply: 'Three quick questions.' },
+        { label: 'Book a viewing', words: ['viewing', 'view ', 'visit', 'tour', 'see the home', 'see it', 'book', 'appointment', 'schedul'], boost: 40, flow: 'viewing', reply: 'Let\'s set up a viewing.' },
+        { label: 'Show all homes', words: ['all homes', 'listing', 'show', 'price', 'how much'],
+          reply: 'These are the four homes for sale now. Tap one to see it on the page.', cards: HOMES.map(homeCard),
+          chips: ['Find me a home', 'Book a viewing'] },
+        { label: 'How do I make an offer?', words: ['offer', 'mortgage', 'loan', 'financ', 'deposit', 'pre-approv'],
+          reply: 'Start with a viewing. If you like the home, an agent goes through the offer and the paperwork with you. It helps to have your mortgage pre-approval ready.',
+          chips: ['Book a viewing', 'Can I talk to an agent?'] },
+        { label: 'Are there schools nearby?', words: ['school', 'station', 'train', 'transport', 'neighbo', 'area'],
+          reply: '14 Alder Court is five minutes from the school, and 27 Fenwick Street is close to the station. An agent can tell you more about each area.',
+          chips: ['Show all homes', 'Book a viewing'] },
+        { label: 'Can I sell my home with you?', words: ['sell', 'valuation', 'worth'],
+          reply: 'Yes. An agent visits your home and gives you a free price estimate. On a real website I would take your address and arrange it.',
+          chips: ['Can I talk to an agent?', 'Show all homes'] },
+        { label: 'Can I talk to an agent?', words: ['agent', 'human', 'person', 'someone', 'call me'],
+          reply: 'Of course. On a real website I would take your name and number and pass this chat to an agent.',
+          chips: ['Book a viewing', 'Show all homes'] },
+        { label: 'Thanks', words: ['thank', 'great', 'bye'], reply: 'You\'re welcome! Anything else I can help with?' },
+        { label: 'Hi', words: ['hi ', 'hello', 'hey'], reply: 'Hello! What kind of home are you looking for?' }
+      ].concat(HOMES.map(function (h) {
+        return {
+          label: 'Tell me about ' + h.name, words: [h.name, h.name.split(' ')[1] + ' ' + h.name.split(' ')[2]], boost: 15,
+          reply: h.name + ' is ' + h.note + '. ' + h.about,
+          chips: ['Book a viewing of ' + h.name, 'Show all homes']
+        };
+      })),
+      flows: {
+        finder: {
+          steps: [
+            { key: 'beds', ask: 'How many bedrooms do you need?', options: ['2 bedrooms', '3 bedrooms', '4 bedrooms'] },
+            { key: 'budget', ask: 'What is your budget?', options: ['Under $300,000', 'Up to $400,000', 'Up to $500,000', 'Up to $600,000'] },
+            { key: 'area', ask: 'Which area do you prefer?', options: ['Northside', 'Riverside', 'Either one'] }
+          ],
+          done: function (a) {
+            var beds = Number(a.beds.charAt(0));
+            var max = Number(a.budget.replace(/[^0-9]/g, ''));
+            var fits = HOMES.filter(function (h) {
+              return Number(h.beds) >= beds && h.price <= max && (a.area === 'Either one' || h.area === a.area);
+            });
+            if (fits.length) {
+              return {
+                text: fits.length === 1 ? 'I found one that fits:' : 'I found ' + fits.length + ' that fit:',
+                cards: fits.map(homeCard),
+                chips: [fits.length === 1 ? 'Book a viewing of ' + fits[0].name : 'Book a viewing', 'Find me a home']
+              };
+            }
+            // Nothing fits everything, so show the closest price with enough bedrooms
+            var near = HOMES.filter(function (h) { return Number(h.beds) >= beds; })
+              .sort(function (x, y) { return Math.abs(x.price - max) - Math.abs(y.price - max); })[0];
+            return {
+              text: 'Nothing fits all three right now. This is the closest one:',
+              cards: [homeCard(near)],
+              chips: ['Book a viewing of ' + near.name, 'Find me a home']
+            };
+          }
+        },
+        viewing: {
+          steps: [
+            { key: 'home', ask: 'Which home would you like to see?', options: HOMES.map(function (h) { return h.name; }) },
+            { key: 'day', ask: 'Which day suits you?', options: ['Friday', 'Saturday', 'Sunday'] },
+            { key: 'time', ask: 'These times are free:', options: ['10:00 AM', '1:00 PM', '4:30 PM'] },
+            { key: 'name', ask: 'What name should I put it under? A made-up one is fine, this is a demo.' }
+          ],
+          done: function (a) {
+            return {
+              text: 'All set, ' + a.name + '. You\'re viewing ' + a.home + ' on ' + a.day + ' at ' + a.time + '. On a real website, the agent would now have this booking and your answers.',
+              chips: ['How do I make an offer?', 'Show all homes']
+            };
+          }
+        }
+      }
+    };
+  </script>
+  <script src="../js/demo-chat.js?v=1"></script>
+</body>
+</html>

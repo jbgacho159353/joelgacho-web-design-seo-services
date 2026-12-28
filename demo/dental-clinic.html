@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maple Lane Dental | Sample Website with a Chatbot</title>
+  <meta name="description" content="A sample dental clinic website with a working demo chatbot, by JG DigitalHub.">
+  <!-- Sample business: keep it out of search results -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../css/demo.css?v=1">
+</head>
+<body data-brand="dental">
+  <aside class="note" aria-label="About this sample website">
+    <div class="wrap">
+      <p>Sample website by JG DigitalHub. The business and its details are made up.</p>
+      <div><a href="/#projects">Back to projects</a><a href="/#contact">Get a chatbot like this</a></div>
+    </div>
+  </aside>
+
+  <header class="wrap top">
+    <a class="top__name" href="#main">Maple Lane Dental</a>
+    <nav aria-label="Main"><a href="#prices">Prices</a><a href="#visit">Visit us</a><button type="button" class="button" data-chat-open data-ask="Book an appointment">Book</button></nav>
+  </header>
+
+  <main id="main">
+    <section class="d-hero">
+      <div class="wrap">
+        <div>
+          <h1>A calm place to get your teeth looked after</h1>
+          <p>Check-ups, cleaning, whitening, and urgent care, with prices you can see before you book.</p>
+          <div class="actions">
+            <button type="button" class="button" data-chat-open data-ask="Book an appointment">Book an appointment</button>
+            <button type="button" class="button button--line" data-chat-open>Ask a question</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 400 360" aria-hidden="true">
+          <circle cx="205" cy="180" r="165" fill="var(--paper)"/>
+          <circle cx="322" cy="70" r="34" fill="var(--pop)"/>
+          <path d="M205 104c-26-22-82-24-96 22-12 40 10 70 18 104 7 30 8 72 30 72 24 0 18-74 48-74s24 74 48 74c22 0 23-42 30-72 8-34 30-64 18-104-14-46-70-44-96-22z" fill="var(--tint)" stroke="var(--brand)" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M168 168q37 34 74 0" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="170" cy="142" r="6" fill="var(--brand)"/><circle cx="240" cy="142" r="6" fill="var(--brand)"/>
+          <path d="M136 132q6-18 24-18" fill="none" stroke="var(--paper)" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block" id="prices">
+      <div class="wrap d-prices">
+        <div>
+          <h2>Prices</h2>
+          <p>If you need more than one visit, you get the full cost in writing first.</p>
+        </div>
+        <ul>
+          <li><div><strong>Check-up and cleaning</strong><span>45 minutes, X-rays included</span></div><b>$95</b></li>
+          <li><div><strong>Teeth whitening</strong><span>60 minutes in the clinic</span></div><b>$240</b></li>
+          <li><div><strong>Filling</strong><span>Tooth-colored, per tooth</span></div><b>from $130</b></li>
+          <li><div><strong>Urgent visit</strong><span>Same day when we have space</span></div><b>$75</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block d-visit" id="visit">
+      <div class="wrap">
+        <div><h2>Hours</h2><p>Monday to Friday, 8 AM to 6 PM<br>Saturday, 9 AM to 1 PM</p></div>
+        <div><h2>Address</h2><p>12 Maple Lane<br>Free parking behind the building</p></div>
+        <div><h2>After hours</h2><p>Mia, our chatbot, can answer questions and take bookings at any time.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><p>Maple Lane Dental is a sample business created by JG DigitalHub to show how a chatbot works on a website.</p></div>
+  </footer>
+
+  <!-- EDIT THE CHATBOT'S ANSWERS HERE. The format is explained at the top of js/demo-chat.js.
+       Keep prices and hours the same as the page above. -->
+  <script>
+    window.DEMO_CHAT = {
+      name: 'Mia',
+      greeting: 'Hi, I\'m Mia from Maple Lane Dental. I can book a visit or answer questions about prices and hours.',
+      chips: ['Book an appointment', 'How much is a cleaning?', 'I have a toothache', 'Are you open Saturday?'],
+      fallback: 'I don\'t have an answer for that. On a real website I would take your details so the team can reply. I can help with these:',
+      topics: [
+        { label: 'Book an appointment', words: ['book', 'appointment', 'schedul', 'reserve', 'urgent'], boost: 40, flow: 'booking', reply: 'Happy to help you book.' },
+        { label: 'How much is a cleaning?', words: ['clean', 'check-up', 'checkup', 'check up', 'price', 'cost', 'how much', 'fee'],
+          reply: 'A check-up and cleaning is $95, X-rays included. Whitening is $240, fillings start at $130, and an urgent visit is $75.',
+          chips: ['Book an appointment', 'Do you take insurance?'] },
+        { label: 'Whitening', words: ['whiten', 'white teeth', 'bleach'],
+          reply: 'Whitening is $240 and takes about 60 minutes in the clinic. The dentist checks your teeth first to make sure it suits you.',
+          chips: ['Book an appointment', 'How much is a cleaning?'] },
+        { label: 'Fillings', words: ['filling', 'cavity', 'cavities'],
+          reply: 'Tooth-colored fillings start at $130 per tooth. A dentist needs to see the tooth before giving an exact price.',
+          chips: ['Book an appointment'] },
+        { label: 'I have a toothache', words: ['toothache', 'pain', 'hurt', 'ache', 'broken', 'chipped', 'swell', 'swollen', 'bleed', 'emergency'], boost: 60,
+          reply: 'Sorry you\'re dealing with that. An urgent visit is $75, same day when we have space. If you have swelling that makes it hard to breathe or swallow, or bleeding that won\'t stop, call your local emergency number now.',
+          chips: ['Book an urgent visit', 'Are you open Saturday?'] },
+        { label: 'Are you open Saturday?', words: ['open', 'hour', 'saturday', 'sunday', 'weekend', 'close', 'what time'],
+          reply: 'Yes, Saturday from 9 AM to 1 PM. Monday to Friday we\'re open 8 AM to 6 PM. We\'re closed on Sunday.',
+          chips: ['Book an appointment', 'Where are you?'] },
+        { label: 'Where are you?', words: ['where', 'address', 'location', 'park', 'direction'],
+          reply: 'We\'re at 12 Maple Lane, with free parking behind the building.',
+          chips: ['Book an appointment', 'Are you open Saturday?'] },
+        { label: 'Do you take insurance?', words: ['insur', 'cover'],
+          reply: 'We accept most dental plans. Bring your card to the first visit and the front desk will confirm what is covered.',
+          chips: ['Book an appointment', 'How much is a cleaning?'] },
+        { label: 'Can I talk to a person?', words: ['human', 'person', 'staff', 'agent', 'someone', 'call me'],
+          reply: 'Of course. On a real website I would take your name and number and pass this chat to the front desk.',
+          chips: ['Book an appointment'] },
+        { label: 'Thanks', words: ['thank', 'great', 'bye'], reply: 'You\'re welcome! Anything else I can help with?' },
+        { label: 'Hi', words: ['hi ', 'hello', 'hey'], reply: 'Hello! What can I help you with?' }
+      ],
+      flows: {
+        booking: {
+          steps: [
+            { key: 'service', ask: 'What is the visit for?', options: ['Check-up and cleaning', 'Whitening', 'Filling', 'Urgent visit'] },
+            { key: 'day', ask: 'Which day suits you?', options: ['Tuesday', 'Thursday', 'Saturday'] },
+            { key: 'time', ask: 'These times are free:', options: ['9:00 AM', '10:30 AM', '12:00 PM'] },
+            { key: 'name', ask: 'What name should I put it under? A made-up one is fine, this is a demo.' }
+          ],
+          done: function (a) {
+            return {
+              text: 'You\'re booked, ' + a.name + ': ' + a.service.toLowerCase() + ', ' + a.day + ' at ' + a.time + '. On a real website, this would now be in the clinic\'s calendar.',
+              chips: ['Where are you?', 'Do you take insurance?']
+            };
+          }
+        }
+      }
+    };
+  </script>
+  <script src="../js/demo-chat.js?v=1"></script>
+</body>
+</html>

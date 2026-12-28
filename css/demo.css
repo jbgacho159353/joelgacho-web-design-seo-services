@@ -1,0 +1,173 @@
+/* ═══════════════════════════════════════════════════════
+   JG DIGITALHUB — demo.css
+   Styles for the sample websites in demo/. Not used by the main site.
+   Each sample brand sets its own colors below; everything else uses the variables.
+   After editing, raise demo.css?v=N in every demo page.
+═══════════════════════════════════════════════════════ */
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url('../assets/fonts/inter-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-weight: 600 800; font-display: swap; src: url('../assets/fonts/syne-latin.woff2') format('woff2'); }
+
+:root {
+  --note-bg: #050810;
+  --note-text: #eef2ff;
+  --note-link: #ff7a2a;
+  --paper: #ffffff;
+  --radius: 16px;
+  --head: 'Inter', system-ui, sans-serif;
+  --shadow: 0 18px 50px rgba(10, 20, 30, 0.22);
+}
+[data-brand="dental"] { --bg: #ffffff; --tint: #e6f4f2; --ink: #11302f; --soft: #48615f; --brand: #0d6b66; --on-brand: #ffffff; --pop: #ffd166; --line: #cfe3e0; }
+[data-brand="realty"] { --bg: #f4f6f2; --tint: #e2e9df; --ink: #17271f; --soft: #4b5b52; --brand: #21503c; --on-brand: #ffffff; --pop: #f0b93a; --line: #cfd9cf; --head: Georgia, 'Times New Roman', serif; --radius: 4px; }
+[data-brand="store"]  { --bg: #eef0f7; --tint: #dde2f2; --ink: #181d3a; --soft: #4c5272; --brand: #2b3fa0; --on-brand: #ffffff; --pop: #d9683c; --line: #cbd1e6; --head: 'Syne', sans-serif; --radius: 22px; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.65 'Inter', system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 4rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+h3 { font-size: 1.15rem; }
+p { color: var(--soft); }
+a { color: inherit; }
+ul { list-style: none; }
+svg { display: block; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pop); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.sprite { position: absolute; width: 0; height: 0; }
+
+/* ─── "This is a sample" bar ─── */
+.note { background: var(--note-bg); font-size: 0.875rem; }
+.note .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding: 6px 0; }
+.note p { color: var(--note-text); }
+.note a { display: inline-block; padding: 8px 0; color: var(--note-link); font-weight: 600; }
+.note a + a { margin-left: 20px; }
+
+/* ─── Shared pieces ─── */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; }
+.top__name { font: 700 1.3rem/1.2 var(--head); text-decoration: none; }
+.top nav { display: flex; align-items: center; gap: 28px; }
+.top nav a { padding: 10px 0; text-decoration: none; font-weight: 500; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; border-radius: var(--radius); background: var(--brand); color: var(--on-brand); font-weight: 600; text-decoration: none; }
+.button:hover { background: color-mix(in srgb, var(--brand) 86%, black); }
+.button--line { background: transparent; box-shadow: inset 0 0 0 2px var(--brand); color: var(--brand); }
+.button--line:hover { background: var(--tint); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.block { padding: 80px 0; }
+.block > .wrap > h2 { margin-bottom: 32px; }
+.foot { padding: 36px 0 110px; border-top: 1px solid var(--line); font-size: 0.92rem; }
+
+/* ─── Dental clinic ─── */
+.d-hero { background: var(--tint); }
+.d-hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 40px; padding: 70px 0; }
+.d-hero p { max-width: 44ch; margin-top: 20px; font-size: 1.12rem; }
+.d-hero svg { width: 100%; max-height: 420px; }
+.d-prices { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
+.d-prices h2 { margin-bottom: 12px; }
+.d-prices li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.d-prices li strong { font-size: 1.1rem; }
+.d-prices li b { font-size: 1.1rem; white-space: nowrap; }
+.d-prices li span { display: block; color: var(--soft); font-size: 0.95rem; }
+.d-visit { background: var(--brand); }
+.d-visit .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.d-visit h2 { margin-bottom: 8px; font-size: 1.25rem; }
+.d-visit h2, .d-visit p { color: var(--on-brand); }
+
+/* ─── Real estate ─── */
+.r-hero { position: relative; overflow: hidden; background: var(--brand); }
+.r-hero .wrap { position: relative; z-index: 1; padding: 76px 0 270px; text-align: center; }
+.r-hero h1 { max-width: 16ch; margin: 0 auto; color: var(--on-brand); font-weight: 400; }
+.r-hero p { max-width: 48ch; margin: 18px auto 0; color: var(--on-brand); font-size: 1.1rem; }
+.r-hero .actions { justify-content: center; }
+.r-hero .button { background: var(--pop); color: var(--ink); }
+.r-hero .button:hover { background: color-mix(in srgb, var(--pop) 86%, white); }
+.r-hero > svg { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); transform: translateX(-50%); }
+.r-homes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.r-home { display: grid; grid-template-columns: 200px 1fr; overflow: hidden; border-radius: var(--radius); background: var(--paper); scroll-margin-top: 24px; }
+.r-home:target, .s-item:target { outline: 3px solid var(--pop); }
+.r-home > svg { width: 100%; height: 100%; min-height: 200px; background: var(--tint); }
+.r-home > div { padding: 24px; }
+.r-home b { display: block; margin: 8px 0 4px; font: 400 1.5rem/1.2 var(--head); }
+.r-home p { font-size: 0.95rem; }
+.r-home button, .s-item button { min-height: 44px; margin-top: 8px; color: var(--brand); font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ─── Online store ─── */
+.s-hero .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 20px; padding: 12px 0 0; }
+.s-hero .wrap > div { padding: 60px 48px; border-radius: var(--radius); background: var(--brand); }
+.s-hero h1, .s-hero p { color: var(--on-brand); }
+.s-hero p { max-width: 38ch; margin-top: 18px; font-size: 1.08rem; }
+.s-hero .button { background: var(--paper); color: var(--brand); }
+.s-hero .button:hover { background: var(--tint); }
+.s-hero svg { width: 100%; height: 100%; border-radius: var(--radius); background: var(--tint); }
+.s-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 20px; }
+.s-item { border-radius: var(--radius); scroll-margin-top: 24px; }
+.s-item svg { width: 100%; aspect-ratio: 5 / 4; border-radius: var(--radius); background: var(--paper); }
+.s-item > div { display: flex; justify-content: space-between; gap: 12px; padding: 14px 4px 0; }
+.s-item p, .s-item button { padding: 0 4px; }
+
+/* ─── Chat ─── */
+.chat-fab { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 28px; background: var(--brand); color: var(--on-brand); font-weight: 600; box-shadow: 0 0 0 3px var(--paper), var(--shadow); }
+.chat svg, .chat-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chat { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; width: 390px; height: min(640px, 100dvh - 48px); overflow: hidden; border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
+.chat:focus { outline: none; }
+.chat__head { display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 18px; background: var(--brand); color: var(--on-brand); }
+.chat__head p { flex: 1; color: inherit; line-height: 1.3; }
+.chat__head strong, .chat__head small { display: block; }
+.chat__avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--paper); color: var(--brand); font-weight: 700; }
+.chat__close { display: grid; place-items: center; width: 44px; height: 44px; }
+.chat__log { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 0; padding: 18px; overflow-y: auto; overscroll-behavior: contain; }
+.msg { max-width: 86%; padding: 10px 15px; border-radius: 16px 16px 16px 4px; background: var(--tint); color: var(--ink); font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; animation: msg-in 0.25s ease-out; }
+.msg--me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--brand); color: var(--on-brand); }
+.msg--typing { display: flex; gap: 5px; width: fit-content; padding: 16px; }
+.msg--typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); animation: dot 1s infinite; }
+.msg--typing i:nth-child(2) { animation-delay: 0.15s; }
+.msg--typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes dot { 50% { opacity: 0.25; } }
+.chat__cards { display: grid; gap: 8px; width: 86%; }
+.chat__card { display: block; padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; font-size: 0.92rem; line-height: 1.45; text-decoration: none; }
+.chat__card:hover { border-color: var(--brand); }
+.chat__card strong, .chat__card span { display: block; }
+.chat__card span { color: var(--soft); }
+.chat__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px; }
+.chat__chips:empty { display: none; }
+.chat__chips button { min-height: 40px; padding: 6px 14px; border: 1.5px solid var(--brand); border-radius: 20px; color: var(--brand); font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+.chat__chips button:hover { background: var(--tint); }
+.chat__form { display: flex; gap: 8px; margin: 0 14px; padding: 5px 5px 5px 16px; border: 1.5px solid var(--line); border-radius: 26px; }
+.chat__form:focus-within { border-color: var(--brand); }
+.chat__form input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 1rem; }
+.chat__form input::placeholder { color: var(--soft); }
+.chat__form button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--brand); color: var(--on-brand); }
+.chat__note { padding: 8px 14px 12px; font-size: 0.78rem; text-align: center; }
+
+@media (max-width: 1000px) {
+  .r-homes { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .block { padding: 56px 0; }
+  .top nav a { display: none; }
+  .top .button { padding: 10px 18px; white-space: nowrap; }
+  .d-hero .wrap, .d-prices, .d-visit .wrap, .s-hero .wrap { grid-template-columns: 1fr; }
+  .d-hero .wrap { padding: 48px 0; }
+  .d-hero svg { max-height: 260px; }
+  .d-prices { gap: 24px; }
+  .r-hero .wrap { padding: 52px 0 210px; }
+  .s-hero .wrap > div { padding: 40px 26px; }
+  .s-items { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .s-item > div { flex-direction: column; gap: 2px; }
+}
+@media (max-width: 600px) {
+  .chat-fab { right: 16px; bottom: 16px; }
+  .chat { inset: 0; width: auto; height: 100dvh; border-radius: 0; }
+}
+@media (max-width: 520px) {
+  .r-home { grid-template-columns: 1fr; }
+  .r-home > svg { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .msg, .msg--typing i { animation: none; }
+}

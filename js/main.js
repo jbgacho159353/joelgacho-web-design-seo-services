@@ -247,14 +247,17 @@ if (contactForm) {
   const stage = document.getElementById('phoneStage');
   if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const LOOP = 16000; // length of one round, in milliseconds
+  // Length of one round, in milliseconds. Phones hide the pop-up cards that
+  // appear last, so their round is shorter.
+  const LOOP = matchMedia('(max-width: 600px)').matches ? 10500 : 16000;
+  const canHover = matchMedia('(hover: hover)').matches; // a tap on a touch screen leaves :hover stuck
   const chat = stage.getAnimations({ subtree: true });
   let onScreen = true;
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage);
 
   setInterval(() => {
     // Wait while the visitor is pointing at the phone or can't see it
-    if (!onScreen || document.hidden || stage.matches(':hover')) return;
+    if (!onScreen || document.hidden || (canHover && stage.matches(':hover'))) return;
     stage.classList.add('is-resetting');
     setTimeout(() => {
       chat.forEach(a => { a.currentTime = 0; a.play(); });
