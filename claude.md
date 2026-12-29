@@ -11,7 +11,8 @@ css/style.css           Edit this one. Pages load style.min.css
 js/main.js              Theme, menu, scroll reveal, FAQ, contact form
 demo/*.html             Sample websites for Our Projects (made-up businesses, noindex)
 css/demo.css, js/demo-chat.js  Styles and chat for demo/ only
-js/tanya.js             "Chat with Tanya" button + Voiceflow connection
+js/offer.js             Launch offer: on/off, slots left, discount
+js/tanya.js             Tanya, the Voiceflow chatbot, with Calendly booking (every page except demo/)
 netlify.toml            Redirects (old /services pages), headers, CSP
 sitemap.xml, llms.txt   Update when pages or prices change
 ```
@@ -24,11 +25,11 @@ sitemap.xml, llms.txt   Update when pages or prices change
 
 ## Common edits
 
-- **Connect Tanya (Voiceflow):** paste the project ID into `PROJECT_ID` at the top of `js/tanya.js`,
-  then raise `tanya.js?v=N` in every page. Until then the button shows a "not online" panel.
-- **Prices:** search `$500` (chatbot only), `$1,000` (website + chatbot, up to 5 pages) and `$300` (monthly, both), plus the add-on prices in `.addons`, in `index.html` (pricing cards, FAQ and the JSON-LD in `<head>`),
-  the demo answers in `#demo`, `blog/ai-chatbot-cost-small-business.html` (also its $1,400 and $1,900 totals),
-  `llms.txt` and the Voiceflow knowledge base. Keep them all the same.
+- **Tanya (Voiceflow):** the Voiceflow project ID and the Calendly extension are in `js/tanya.js`. Raise `tanya.js?v=N` in every page after edits.
+  Voiceflow shows its own chat button. `data-open-chat` on any element also opens the chat.
+- **Prices (Philippine pesos):** setup ₱15,000 / ₱18,000 / ₱25,000, monthly ₱4,500 / ₱4,500 / ₱5,000, plus the add-ons in `.addons`. Change them in `index.html` (cards and their `data-setup`, example chat, FAQ, description tags and JSON-LD),
+  `blog/ai-chatbot-cost-small-business.html` (also its 3-month totals), `llms.txt` and the Voiceflow knowledge base. Keep them all the same.
+- **Launch offer:** on/off, slots left and discount are at the top of `js/offer.js`. Raise `offer.js?v=N` in `index.html` after edits. Description tags and JSON-LD keep the regular prices.
 - **FAQ:** change the visible answer and the matching `FAQPage` JSON-LD entry together.
 - **Results section:** exists in `index.html` with `hidden`. Remove `hidden` once there are real results.
 - **CSS:** edit `css/style.css`, run `npm run build:css`, raise `style.min.css?v=N` in every page.
@@ -44,4 +45,4 @@ sitemap.xml, llms.txt   Update when pages or prices change
 `#hero`, comparison, `#features`, `#platforms`, `#industries`, `#how-it-works`, `#projects`, results (hidden),
 `#pricing`, `#demo`, `#faq`, `#about`, `#blog`, `#contact`.
 
-The contact form posts to Web3Forms. Its domain and `*.voiceflow.com` must stay in the CSP in `netlify.toml`.
+The contact form posts to Web3Forms. Its domain, `*.voiceflow.com` and the two Calendly addresses must stay in the CSP in `netlify.toml`.

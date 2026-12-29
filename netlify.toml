@@ -150,5 +150,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    # api.web3forms.com = contact form, *.voiceflow.com = Tanya chatbot. Removing either one breaks it.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.voiceflow.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://*.voiceflow.com; font-src 'self' data: https://*.voiceflow.com; img-src 'self' data: https:; media-src 'self' https://*.voiceflow.com; connect-src 'self' https://api.web3forms.com https://*.voiceflow.com wss://*.voiceflow.com; frame-src https://*.voiceflow.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none';"
+    # api.web3forms.com = contact form, *.voiceflow.com = Tanya chatbot,
+    # fonts.googleapis.com and fonts.gstatic.com = the font Tanya uses,
+    # assets.calendly.com and calendly.com = booking calendar inside the chat. Removing any of them breaks it.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.voiceflow.com https://assets.calendly.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://*.voiceflow.com https://fonts.googleapis.com; font-src 'self' data: https://*.voiceflow.com https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://*.voiceflow.com; connect-src 'self' https://api.web3forms.com https://*.voiceflow.com wss://*.voiceflow.com; frame-src https://*.voiceflow.com https://calendly.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none';"

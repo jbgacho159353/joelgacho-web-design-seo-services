@@ -957,19 +957,6 @@ a.contact__detail-value:hover { color: var(--accent); }
   margin-bottom: 16px;
 }
 
-/* CTA button area */
-.pricing-card__cta {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-.pricing-card__cta .btn {
-  width: 100%;
-  justify-content: center;
-}
-
-/* Footer note */
-
 @media (max-width: 1024px) {
   .pricing__grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1534,6 +1521,7 @@ a.contact__detail-value:hover { color: var(--accent); }
 .post-table { margin: 24px 0 28px; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 .post-table table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .post-table th, .post-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.post-table--fit table { min-width: 0; }
 .post-table th { background: var(--bg-card); color: var(--text-primary); }
 .post-table tr:last-child td { border-bottom: 0; }
 .post-table td { color: var(--text-secondary); }
@@ -2023,9 +2011,6 @@ a.contact__detail-value:hover { color: var(--accent); }
 [data-theme="light"] .pricing-card--featured {
   border-color: rgba(2, 1, 34, 0.25);
 }
-[data-theme="light"] .pricing-card__cta {
-  border-top-color: var(--border);
-}
 [data-theme="light"] .pricing-card::after {
   display: none;
 }
@@ -2402,25 +2387,31 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
 .step__demo .viz-site { height: 144px; }
 
 /* ─── 7. Pricing (extends .pricing-card) ─── */
-.pricing__grid { grid-template-columns: 1.7fr 1fr; max-width: 1160px; margin: 0 auto; align-items: start; }
+.pricing__grid { grid-template-columns: repeat(3, 1fr); max-width: 1160px; margin: 0 auto; }
 .pricing-card p, .pricing-card li { color: var(--text-primary); }
-.pricing-card__title { font-size: 1.35rem; }
-.price-pair { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
+.pricing-card { padding: 34px 28px; }
+.pricing-card__title { margin-bottom: 8px; font-size: 1.35rem; }
+.pricing-card__for { margin-bottom: 24px; font-size: 0.95rem; line-height: 1.55; }
+.pricing-card .tick-list { margin: 24px 0 30px; font-size: 0.95rem; }
+.pricing-card .btn { justify-content: center; margin-top: auto; }
+.pricing-card .btn--outline { border-color: currentColor; }
 .price { font-size: 1rem; line-height: 1.4; }
 .price span { white-space: nowrap; }
-.price b {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
+.price b { font-size: clamp(1.9rem, 3vw, 2.3rem); font-weight: 600; letter-spacing: -0.03em; }
 .price__note { font-size: 0.9rem; }
-.price-pair h4 { margin: 26px 0 16px; font-family: 'Inter', sans-serif; font-weight: 600; }
-.price-pair .tick-list { font-size: 0.95rem; }
-.pricing-card__cta { display: flex; align-items: center; gap: 20px; }
-.pricing-card__cta .btn { width: auto; }
-.pricing-card__cta p { font-size: 0.9rem; }
-.pricing-card__extra { margin-top: 22px; font-size: 0.92rem; line-height: 1.6; }
+.price__was { display: block; font-size: 1.05rem; }
+.price__monthly { margin-top: 4px; }
+.offer { display: flex; justify-content: space-between; align-items: center; gap: 20px 36px; max-width: 1160px; margin: 0 auto 28px; padding: 26px 32px; border-radius: var(--radius); background: var(--gradient); }
+.offer[hidden] { display: none; }
+.offer h3 { margin-bottom: 6px; font-size: 1.35rem; }
+.offer h3, .offer p, .offer strong { color: var(--on-accent); }
+.offer p { max-width: 72ch; line-height: 1.6; }
+.offer .offer__slots { flex-shrink: 0; padding: 8px 18px; border: 2px solid currentColor; border-radius: var(--radius-sm); font-weight: 600; white-space: nowrap; }
+.terms-box { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; }
+.terms-box p + p { margin-top: 12px; }
+.addons.terms-box .tick-list { margin: 14px 0 0; font-size: 0.95rem; }
+.addons.terms-box li, .addons.terms-box li:last-child { display: flex; gap: 12px; padding: 0; border: 0; }
+.addons.terms-box li .i { width: 1.2em; height: 1.2em; }
 .addons { max-width: 1160px; margin: 28px auto 0; padding: 32px 36px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
 .addons h3 { margin-bottom: 8px; font-size: 1.35rem; }
 .addons ul { margin: 18px 0; }
@@ -2431,10 +2422,6 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
 .addons p { font-size: 0.95rem; }
 .addons .addon__price { color: var(--text-primary); text-align: right; }
 .addon__price span { display: block; }
-.pricing-card--side { gap: 18px; }
-.pricing-card--side .pricing-card__title { margin: 0; }
-.pricing-card--side .btn { align-self: flex-start; border-color: currentColor; }
-
 /* Neighbouring sections alternate background in light mode */
 [data-theme="light"] .pricing, [data-theme="light"] .faq { background: var(--bg-primary); }
 
@@ -2576,79 +2563,6 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
 .breadcrumbs { padding-left: 28px; padding-right: 28px; }
 .nav__link { white-space: nowrap; }
 
-/* ─── Tanya: floating chat button + fallback panel (js/tanya.js) ─── */
-.tanya-fab {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 150;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 22px;
-  border-radius: 26px;
-  background: var(--gradient);
-  color: var(--on-accent);
-  font-size: 0.95rem;
-  font-weight: 700;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  transition: transform var(--transition);
-}
-.tanya-fab.is-away { visibility: hidden; opacity: 0; }
-.tanya-fab[hidden], .tanya-panel[hidden] { display: none; }
-.tanya-fab:hover { transform: translateY(-2px); }
-.tanya-fab[aria-busy="true"] { cursor: progress; opacity: 0.8; }
-.tanya-fab svg, .tanya-panel__close svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Subtle pulse: one soft ring every 4 seconds */
-.tanya-fab::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 2px solid var(--accent);
-  pointer-events: none;
-  animation: tanya-pulse 4s ease-out infinite;
-}
-@keyframes tanya-pulse {
-  0%        { opacity: 0.7; transform: scale(1); }
-  35%, 100% { opacity: 0; transform: scale(1.1, 1.35); }
-}
-.tanya-panel {
-  position: fixed;
-  right: 24px;
-  bottom: 92px;
-  z-index: 160;
-  width: min(340px, calc(100vw - 32px));
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--bg-card);
-  box-shadow: var(--shadow-lg);
-}
-.tanya-panel h2 { margin: 0 36px 8px 0; font-size: 1.15rem; }
-.tanya-panel p { margin-bottom: 18px; font-size: 0.95rem; }
-.tanya-panel__close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-}
-.tanya-panel__close:hover { color: var(--text-primary); }
-
 /* ─── Responsive ─── */
 /* Smaller laptops: keep only the card that doesn't reach the hero text */
 @media (min-width: 1025px) and (max-width: 1340px) {
@@ -2676,7 +2590,7 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
   .footer__brand, .footer__col:last-child { grid-column: 1 / -1; }
   .footer__top { flex-direction: column; align-items: flex-start; gap: 26px; margin-bottom: 44px; padding-bottom: 44px; }
-  .compare, .price-pair { grid-template-columns: 1fr; }
+  .compare, .terms-box { grid-template-columns: 1fr; }
   .compare__col { padding: 28px 22px; }
   .compare__vs { margin-top: -36px; top: auto; bottom: auto; position: relative; left: auto; margin: -36px auto; }
   .platforms__list { grid-template-columns: 1fr 1fr; }
@@ -2687,6 +2601,8 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
   .demo__photo { height: auto; min-height: 0; aspect-ratio: 1; }
   .demo__main { padding: 28px 18px 18px; }
   .addons { padding: 26px 20px; }
+  .post-table--fit th, .post-table--fit td { padding: 12px 9px; font-size: 0.88rem; }
+  .offer { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
   .addons li { grid-template-columns: auto 1fr; gap: 8px 14px; align-items: start; }
   .addons .addon__price { grid-column: 2; text-align: left; }
   .addon__price span { display: inline; margin-left: 6px; }
@@ -2720,17 +2636,11 @@ html { scroll-padding-top: 90px; } /* keeps anchor targets clear of the sticky h
   .platforms__list li { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; font-size: 0.95rem; }
   .platforms__list .i { width: 22px; height: 22px; flex-shrink: 0; }
   .industries { gap: 22px; }
-  .pricing-card__cta { flex-direction: column; align-items: stretch; gap: 12px; text-align: center; }
-  /* Icon only on phones, so it covers less of the page */
-  .tanya-fab { right: 16px; bottom: 16px; width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
-  .tanya-fab span { display: none; }
-  .tanya-panel { right: 16px; bottom: 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mock-msg, .mock-typing, .demo__log .is-new, .tanya-fab::before { animation: none !important; }
-  .tanya-fab::before { opacity: 0; }
-  .demo__btn:hover, .text-link:hover .i, .feature.is-visible:hover, .tanya-fab:hover { transform: none; }
+  .mock-msg, .mock-typing, .demo__log .is-new { animation: none !important; }
+  .demo__btn:hover, .text-link:hover .i, .feature.is-visible:hover { transform: none; }
 }
 
 /* Small tablets: tighter menu so the theme button stays on screen */

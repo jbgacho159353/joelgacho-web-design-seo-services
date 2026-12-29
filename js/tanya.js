@@ -1,128 +1,117 @@
 /* ═══════════════════════════════════════════════════════
    TANYA — the AI chatbot (Voiceflow)
-   Loaded on the homepage, the blog page and every blog post.
+   Loaded once on every page except demo/. Voiceflow shows its own chat button.
 
-   ▼▼▼ CONNECT YOUR VOICEFLOW CHATBOT HERE ▼▼▼
-   1. In Voiceflow, publish your agent.
-   2. Open its web chat install page and find projectID in the code it gives you.
-   3. Paste that ID between the quotes of PROJECT_ID below. Nothing else is needed.
-   If the code Voiceflow gives you has a different script address or runtime url,
-   copy those into SCRIPT_URL and RUNTIME_URL too.
-   ▲▲▲ ─────────────────────────────────── ▲▲▲
-
-   How it behaves
-   - PROJECT_ID empty: the buttons open a small "not online yet" panel with a link
-     to the contact form, so visitors never hit a dead button.
-   - PROJECT_ID filled: the first click loads Voiceflow and opens the chat. Loading
-     it on click keeps the page fast. Voiceflow's own button then takes over.
-   - Any element with the attribute data-open-chat opens the chat.
+   - CalendlyBooking shows the Calendly calendar inside the chat.
+   - Any element with the attribute data-open-chat opens the chat. If Voiceflow
+     is still loading, the click waits for it.
+   - Voiceflow and Calendly addresses must stay in the CSP in netlify.toml.
+   - After editing, raise tanya.js?v=N in every page.
 ═══════════════════════════════════════════════════════ */
+  var CalendlyBooking = {
+    name: 'CalendlyBooking',
+    type: 'response',
+    match: function (ctx) { return ctx.trace.type === 'calendly_booking'; },
+    render: function (ctx) {
+      var payload = ctx.trace.payload || {};
+      if (typeof payload === 'string') {
+        try { payload = JSON.parse(payload); } catch (e) { payload = {}; }
+      }
+      var url = payload.url || '';
+      if (url.indexOf('https://calendly.com/') !== 0) return;
+
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'width:100%;min-width:280px;';
+      var box = document.createElement('div');
+      box.style.cssText = 'width:100%;height:620px;border-radius:12px;overflow:hidden;background:#fff;';
+      wrap.appendChild(box);
+
+      var link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Open calendar in a new tab';
+      link.style.cssText = 'display:block;margin-top:8px;font-size:13px;text-align:center;';
+      wrap.appendChild(link);
+      ctx.element.appendChild(wrap);
+
+      function showCalendar() {
+        window.Calendly.initInlineWidget({ url: url, parentElement: box });
+        var frame = box.querySelector('iframe');
+        if (frame) frame.style.cssText = 'width:100%;height:100%;border:0;';
+      }
+      if (window.Calendly) {
+        showCalendar();
+      } else {
+        var s = document.createElement('script');
+        s.src = 'https://assets.calendly.com/assets/external/widget.js';
+        s.onload = showCalendar;
+        s.onerror = function () { box.style.display = 'none'; };
+        document.head.appendChild(s);
+      }
+
+      function onMessage(e) {
+        if (e.origin !== 'https://calendly.com') return;
+        if (!e.data || e.data.event !== 'calendly.event_scheduled') return;
+        var frame = box.querySelector('iframe');
+        if (!frame || e.source !== frame.contentWindow) return;
+        link.style.display = 'none';
+        if (!wrap.querySelector('[data-done]')) {
+          var done = document.createElement('div');
+          done.setAttribute('data-done', '1');
+          done.textContent = '✅ Booked! Please check your email for the confirmation.';
+          done.style.cssText = 'margin-top:8px;font-weight:600;text-align:center;';
+          wrap.appendChild(done);
+        }
+      }
+      window.addEventListener('message', onMessage);
+      return function () { window.removeEventListener('message', onMessage); };
+    }
+  };
+
+  (function (d, t) {
+    var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+    v.onload = function () {
+      window.voiceflow.chat.load({
+        verify: { projectID: '6b22fa952a4a2190846c7535' },
+        url: 'https://general-runtime.voiceflow.com',
+        voice: { url: 'https://runtime-api.voiceflow.com' },
+        assistant: { extensions: [CalendlyBooking] }
+      });
+    };
+    v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
+    v.type = 'text/javascript';
+    s.parentNode.insertBefore(v, s);
+  })(document, 'script');
+
+/* ─── Buttons on the page that open the chat ─── */
 (function () {
   'use strict';
 
-  var PROJECT_ID  = '';
-  var VERSION_ID  = 'production';
-  var SCRIPT_URL  = 'https://cdn.voiceflow.com/widget/bundle.mjs';
-  var RUNTIME_URL = 'https://general-runtime.voiceflow.com';
+  var waiting = null;
 
-  var state = 'idle'; // idle → loading → ready
-  var opener = null;
-
-  /* ─── Floating button ─── */
-  var fab = document.createElement('button');
-  fab.type = 'button';
-  fab.className = 'tanya-fab';
-  fab.setAttribute('aria-label', 'Chat with Tanya');
-  fab.innerHTML =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-    '<span>Chat with Tanya</span>';
-
-  /* ─── Panel shown when the chat can't open ─── */
-  var panel = document.createElement('div');
-  panel.className = 'tanya-panel';
-  panel.hidden = true;
-  panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-labelledby', 'tanya-panel-title');
-  panel.innerHTML =
-    '<h2 id="tanya-panel-title">Tanya isn\'t online right now</h2>' +
-    '<p>Send us a message instead and we\'ll reply within 24 hours.</p>' +
-    '<a class="btn btn--primary btn--full" href="' + (document.getElementById('contact') ? '' : '/') + '#contact">Send a message</a>' +
-    '<button type="button" class="tanya-panel__close" aria-label="Close">' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
-
-  document.body.appendChild(fab);
-
-  // The hero and demo sections have their own Tanya button, so the floating one
-  // steps aside while either is on screen and never covers the phone or the chat.
-  var spots = document.querySelectorAll('#hero, #demo');
-  if (spots.length && 'IntersectionObserver' in window) {
-    var showing = new Set([spots[0]]);
-    fab.classList.add('is-away');
-    var watcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) showing.add(e.target); else showing.delete(e.target);
-      });
-      fab.classList.toggle('is-away', showing.size > 0);
-    });
-    spots.forEach(function (el) { watcher.observe(el); });
-  }
-  document.body.appendChild(panel);
-
-  function showPanel() {
-    panel.hidden = false;
-    panel.querySelector('a').focus();
-  }
-  function hidePanel(returnFocus) {
-    panel.hidden = true;
-    if (returnFocus && opener) opener.focus();
-  }
-  panel.querySelector('a').addEventListener('click', function () { hidePanel(false); });
-  panel.querySelector('.tanya-panel__close').addEventListener('click', function () { hidePanel(true); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !panel.hidden) hidePanel(true);
-  });
-
-  /* ─── Voiceflow ─── */
-  function fail() {
-    state = 'idle';
-    fab.removeAttribute('aria-busy');
-    showPanel();
+  // Voiceflow ignores open() until its own chat button is on the page
+  function isReady() {
+    var host = document.getElementById('voiceflow-chat');
+    return !!(window.voiceflow && window.voiceflow.chat && host && host.shadowRoot &&
+      host.shadowRoot.querySelector('.vfrc-launcher'));
   }
 
-  function loadVoiceflow() {
-    state = 'loading';
-    fab.setAttribute('aria-busy', 'true');
-    var s = document.createElement('script');
-    s.type = 'text/javascript';
-    s.src = SCRIPT_URL;
-    s.onerror = function () { s.remove(); fail(); };
-    s.onload = function () {
-      Promise.resolve()
-        .then(function () {
-          return window.voiceflow.chat.load({
-            verify: { projectID: PROJECT_ID },
-            url: RUNTIME_URL,
-            versionID: VERSION_ID
-          });
-        })
-        .then(function () {
-          state = 'ready';
-          fab.hidden = true; // Voiceflow shows its own button from here on
-          window.voiceflow.chat.open();
-        })
-        .catch(function (err) { console.error('Tanya could not load:', err); fail(); });
-    };
-    document.body.appendChild(s);
+  function openChat() {
+    if (isReady()) { window.voiceflow.chat.open(); return; }
+    if (waiting) return;
+    var tries = 0;
+    waiting = setInterval(function () {
+      tries += 1;
+      if (!isReady() && tries < 60) return;
+      clearInterval(waiting);
+      waiting = null;
+      // After 15 seconds without Voiceflow, go to the contact form instead
+      if (isReady()) window.voiceflow.chat.open();
+      else location.hash = 'contact';
+    }, 250);
   }
 
-  function openChat(e) {
-    opener = e.currentTarget;
-    if (!PROJECT_ID) { showPanel(); return; }
-    if (state === 'ready') { window.voiceflow.chat.open(); return; }
-    if (state === 'idle') loadVoiceflow();
-  }
-
-  fab.addEventListener('click', openChat);
   document.querySelectorAll('[data-open-chat]').forEach(function (el) {
     el.addEventListener('click', openChat);
   });

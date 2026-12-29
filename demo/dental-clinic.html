@@ -52,10 +52,10 @@
           <p>If you need more than one visit, you get the full cost in writing first.</p>
         </div>
         <ul>
-          <li><div><strong>Check-up and cleaning</strong><span>45 minutes, X-rays included</span></div><b>$95</b></li>
-          <li><div><strong>Teeth whitening</strong><span>60 minutes in the clinic</span></div><b>$240</b></li>
-          <li><div><strong>Filling</strong><span>Tooth-colored, per tooth</span></div><b>from $130</b></li>
-          <li><div><strong>Urgent visit</strong><span>Same day when we have space</span></div><b>$75</b></li>
+          <li><div><strong>Check-up and cleaning</strong><span>45 minutes, X-rays included</span></div><b>₱1,500</b></li>
+          <li><div><strong>Teeth whitening</strong><span>60 minutes in the clinic</span></div><b>₱9,000</b></li>
+          <li><div><strong>Filling</strong><span>Tooth-colored, per tooth</span></div><b>from ₱1,200</b></li>
+          <li><div><strong>Urgent visit</strong><span>Same day when we have space</span></div><b>₱800</b></li>
         </ul>
       </div>
     </section>
@@ -78,22 +78,22 @@
   <script>
     window.DEMO_CHAT = {
       name: 'Mia',
-      greeting: 'Hi, I\'m Mia from Maple Lane Dental. I can book a visit or answer questions about prices and hours.',
+      greeting: 'Hi, I\'m Mia from Maple Lane Dental. I can take a booking request or answer questions about prices and hours.',
       chips: ['Book an appointment', 'How much is a cleaning?', 'I have a toothache', 'Are you open Saturday?'],
       fallback: 'I don\'t have an answer for that. On a real website I would take your details so the team can reply. I can help with these:',
       topics: [
         { label: 'Book an appointment', words: ['book', 'appointment', 'schedul', 'reserve', 'urgent'], boost: 40, flow: 'booking', reply: 'Happy to help you book.' },
         { label: 'How much is a cleaning?', words: ['clean', 'check-up', 'checkup', 'check up', 'price', 'cost', 'how much', 'fee'],
-          reply: 'A check-up and cleaning is $95, X-rays included. Whitening is $240, fillings start at $130, and an urgent visit is $75.',
+          reply: 'A check-up and cleaning is ₱1,500, X-rays included. Whitening is ₱9,000, fillings start at ₱1,200, and an urgent visit is ₱800.',
           chips: ['Book an appointment', 'Do you take insurance?'] },
         { label: 'Whitening', words: ['whiten', 'white teeth', 'bleach'],
-          reply: 'Whitening is $240 and takes about 60 minutes in the clinic. The dentist checks your teeth first to make sure it suits you.',
+          reply: 'Whitening is ₱9,000 and takes about 60 minutes in the clinic. The dentist checks your teeth first to make sure it suits you.',
           chips: ['Book an appointment', 'How much is a cleaning?'] },
         { label: 'Fillings', words: ['filling', 'cavity', 'cavities'],
-          reply: 'Tooth-colored fillings start at $130 per tooth. A dentist needs to see the tooth before giving an exact price.',
+          reply: 'Tooth-colored fillings start at ₱1,200 per tooth. A dentist needs to see the tooth before giving an exact price.',
           chips: ['Book an appointment'] },
         { label: 'I have a toothache', words: ['toothache', 'pain', 'hurt', 'ache', 'broken', 'chipped', 'swell', 'swollen', 'bleed', 'emergency'], boost: 60,
-          reply: 'Sorry you\'re dealing with that. An urgent visit is $75, same day when we have space. If you have swelling that makes it hard to breathe or swallow, or bleeding that won\'t stop, call your local emergency number now.',
+          reply: 'Sorry you\'re dealing with that. An urgent visit is ₱800, same day when we have space. If you have swelling that makes it hard to breathe or swallow, or bleeding that won\'t stop, call your local emergency number now.',
           chips: ['Book an urgent visit', 'Are you open Saturday?'] },
         { label: 'Are you open Saturday?', words: ['open', 'hour', 'saturday', 'sunday', 'weekend', 'close', 'what time'],
           reply: 'Yes, Saturday from 9 AM to 1 PM. Monday to Friday we\'re open 8 AM to 6 PM. We\'re closed on Sunday.',
@@ -115,12 +115,13 @@
           steps: [
             { key: 'service', ask: 'What is the visit for?', options: ['Check-up and cleaning', 'Whitening', 'Filling', 'Urgent visit'] },
             { key: 'day', ask: 'Which day suits you?', options: ['Tuesday', 'Thursday', 'Saturday'] },
-            { key: 'time', ask: 'These times are free:', options: ['9:00 AM', '10:30 AM', '12:00 PM'] },
-            { key: 'name', ask: 'What name should I put it under? A made-up one is fine, this is a demo.' }
+            { key: 'time', ask: 'What time do you prefer?', options: ['9:00 AM', '10:30 AM', '12:00 PM'] },
+            { key: 'name', ask: 'What name should I put it under? A made-up one is fine.' },
+            { key: 'phone', ask: 'What number can the team text? Make one up, this is a demo.' }
           ],
           done: function (a) {
             return {
-              text: 'You\'re booked, ' + a.name + ': ' + a.service.toLowerCase() + ', ' + a.day + ' at ' + a.time + '. On a real website, this would now be in the clinic\'s calendar.',
+              text: 'Thanks, ' + a.name + '. Your request: ' + a.service.toLowerCase() + ', ' + a.day + ' at ' + a.time + '. On a real website, this would go to the clinic\'s Google Sheet, and the staff would call or text to confirm.',
               chips: ['Where are you?', 'Do you take insurance?']
             };
           }
